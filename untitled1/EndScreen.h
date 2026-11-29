@@ -1,0 +1,10 @@
+//
+// Created by Frede on 27-11-2026.
+//
+
+#ifndef UNTITLED_ENDSCREEN_H
+#define UNTITLED_ENDSCREEN_H
+
+void EndScreen(int outcome);
+
+#endif //UNTITLED_ENDSCREEN_H
