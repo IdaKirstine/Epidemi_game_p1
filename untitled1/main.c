@@ -1,14 +1,23 @@
-#include <stdio.h>
+
+//
+// Created by Frede on 27-11-2026.
+//
 #include <stdlib.h>
+#include <stdio.h>
+#include "EndScreen.h"
+#include "enemies.h"
+#include "goal.h"
 #include "Player.h"
 
-int introduction ();
-void clear_screen ();
-int wash_hands ();
-void print_arena (char arena[10][20]);
 
-int main(void) {
-
+int main (void) {
+    // this is a player's position, has to be from current_position from Daniel
+    int x = 3;
+    int y = 10;
+    int introduction ();
+    void clear_screen ();
+    int wash_hands ();
+    void print_arena (char arena[10][20]);
     //til PLayer_creation:
     Player current_player=create_player(); //current_player is set to create_player from Player_creation
 
@@ -16,9 +25,6 @@ int main(void) {
     char movement_input;     //variable for input
     scanf(" %c", &movement_input); //input is scanned and is saved in input, space eliminates possible whitespace
     move_player(&current_player,movement_input);//move_player funktion,input and current player send with
-
-
-
     // Gameboard:
     // I just decided on the size, this can totally be changed later
     char arena[10][20] = {
@@ -34,10 +40,8 @@ int main(void) {
         {'-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-'},
     };
 
-}
-
-
-//This function introduces the game and prints the starting screen.
+    }
+    //This function introduces the game and prints the starting screen.
 int introduction () {
     /* Instead of printing spaces we can define the sice of the terminal,
     that way we can make it print it exactly in the middle */
@@ -59,7 +63,6 @@ int introduction () {
         }
     }
 }
-
 //I want this function to clear the terminal, so it looks nice. Help
 void clear_screen () {
     printf("\033[1;1H\033[2J");
@@ -94,3 +97,33 @@ void print_arena (char arena[10][20]) {
         }
     }
 }
+    // here is different enemies and theirs position
+    // they don't move
+    Enemies enemies [5];
+    create_enemies(enemies);
+    // here we check how many enemies we infected
+    infection_status(x, y, enemies);
+    // here we changing the color of ones we infected
+    int infected_count = count_infected(enemies);
+    //and here we compare player position, finish position and the number of infected
+    int outcome = the_result(infected_count, x, y);
+
+    //we have to call end screen only if outcome is 1 or 2
+    //need to fix it later
+    EndScreen(outcome);
+return 0;
+}
+   
+
+
+
+
+
+   
+
+
+    
+
+
+
+
