@@ -8,7 +8,8 @@
 #include "enemies.h"
 #include "colors.h"
 //enemy creation(the array of enemies?)
-//enemies place on the arena
+//enemies place on the arena,randomize
+//change E to stars
 void create_enemies(Enemies enemies[]) {
     enemies[0].enemy_name = 'E';
     enemies[0].column_x = 2;
@@ -38,12 +39,14 @@ void create_enemies(Enemies enemies[]) {
 
 //how do we infect them(is they within the transmission radius?)
 //here has to be player position instead of checking each point
+//current player position
+//enemies can infect each other
 void infection_status(int x, int y, Enemies enemies[]) {
     double d;
 
     for (int i = 0; i < 5; i++) {
         d = sqrt(pow(x - enemies[i].column_x, 2) +
-                 pow(y - enemies[i].row_y, 2));
+                 pow(y - enemies[i].row_y, 2));//pythagoras,radius def.
         if (d < 3) {
             enemies[i].infected = true;
         }
@@ -51,6 +54,12 @@ void infection_status(int x, int y, Enemies enemies[]) {
 }
 
 //change the enemy color
+//green=healthy
+//red=infected
+//
+
+
+
 int count_infected(Enemies enemies[]) {
     int infected_count = 0;
     for (int i = 0; i < 5; i++) {
