@@ -47,9 +47,9 @@ void move_player(Player *p,char movement_input) {  //Player *p is a pointer to c
 
     //4. control player position is inside arena
 
-    //5.if control is good, then update player position
+    //5. if control is good, then update player position
 
-
+//updates player p struct
     p->row_y=new_row;      //saves the new y-coordinate in player row_y
     p->column_x=new_column;//saves the new x-coordinate in player column_x
 
