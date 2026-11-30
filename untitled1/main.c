@@ -5,15 +5,18 @@
 #include "goal.h"
 #include "Player.h"
 
+#define x_arena 10 //fælles defineret arena, bredde
+#define y_arena 20 //fælles defineret arena,højde
 
 int main (void) {
     // this is a player's position, has to be from current_position from Daniel
-    int x = 3;
-    int y = 10;
+   // int x = 3;
+   // int y = 10;
+    //insert .h
     int introduction ();
     void clear_screen ();
     int wash_hands ();
-    void print_arena (char arena[10][20]);
+    void print_arena (char arena[x_arena][y_arena]);
     
     //til PLayer_creation:
     Player current_player=create_player(); //current_player is set to create_player from Player_creation
@@ -25,7 +28,8 @@ int main (void) {
     
     // Gameboard:
     // I just decided on the size, this can totally be changed later
-    char arena[10][20] = {
+    //make function generate_arena
+    char arena[x_arena][y_arena] = {
         {'-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-'},
         {'-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-'},
         {'-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-'},
@@ -45,7 +49,7 @@ int main (void) {
 int introduction () {
     /* Instead of printing spaces we can define the sice of the terminal,
     that way we can make it print it exactly in the middle */
-    char ready;
+    char ready;//manipulate to lower,case letters, islower, include how to play game
 
     while (1) {
 
@@ -65,6 +69,7 @@ int introduction () {
 }
 
 //I want this function to clear the terminal, so it looks nice. Help
+//find universal method
 void clear_screen () {
     printf("\033[1;1H\033[2J");
 }
@@ -74,9 +79,9 @@ int wash_hands () {
     char hands;
     while (1) {
         printf("Will you wash your hands today?\n");
-        printf("Press \033[32my\033[m for \033[32myes!\033[m, Press \033[31mn\033[m for \033[31mno\033[m\n");
+        printf("Press \033[32my\033[m for \033[32myes!\033[m, Press \033[31mn\033[m for \033[31mno\033[m\n");//include color thing ask olha
         scanf(" %c", &hands);
-
+//islower
         if (hands == 'n') {
             return 0;
         }
@@ -85,11 +90,11 @@ int wash_hands () {
         }
     }
 }
-
-void print_arena (char arena[10][20]) {
+//prints arenq, 3 int, first x, then y,k=stacking
+void print_arena (char arena[x_arena][y_arena]) {
     int i, j, k = 0;
-    for (i = 0; i < 10; i++) {
-        for (j = 0; j < 20; j++) {
+    for (i = 0; i < x_arena; i++) {
+        for (j = 0; j < y_arena; j++) {
             printf(" %c", arena[i][j]);
             k++;
             if (k % 20 == 0) {
