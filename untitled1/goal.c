@@ -32,10 +32,10 @@ int the_result(int infected_count, int x, int y) {
             y == finish_position.row_y &&
             x == finish_position.column_x;
     if (infected_count > 2) {
-        return 2;
+        return 2;//lost
     } else if (infected_count < 3 && reached_finish) {
-        return 1;
+        return 1;//won
     } else {
-        return 0;
+        return 0;//continue playing, maybe
     }
 }
