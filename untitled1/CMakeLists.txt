@@ -7,6 +7,11 @@ add_executable(EpidemicGame
         EndScreen.c
         EndScreen.h
         colors.h
+        arena.c
+        arena.h
+        Player_movement.c
+        Player_creation.c
+        Player.h
 )
 add_executable(enemies enemies.c enemies.h)
 add_executable(EndScreen EndScreen.c EndScreen.h)
