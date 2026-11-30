@@ -14,6 +14,6 @@ typedef struct {              //we write typedef so we dont need struct before c
 
 //we also have the function create_player and player_movement so main can call this:
 Player create_player(void);
-void move_player(Player *p,char movement_input);
+void move_player(Player *p,char movement_input);//*p points to current player, created in main at start
 
 #endif //EPIDEMI_GAME_P1_PLAYER_H
