@@ -9,6 +9,7 @@
 
 
 //example on current_player creation, starts in the top left corner of map, displayed by P, transmission radius 3
+//implement radius d, instead of 3
 Player create_player(void) {
     Player current_player={'P',0,0,3};//tells current position of player
 
