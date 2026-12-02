@@ -130,7 +130,7 @@ int wash_hands () {
         if (hands == 'y') {
             return 1; }*/
         
-        // loop to check the input, and handle invalid input, and give the user as many times to answer correctly
+        // loop to check the input, and handle invalid input, and give the user as many times to answer either 'y' or 'n'
         while (1) {
             scanf(" %c", &washed_hands);
 
