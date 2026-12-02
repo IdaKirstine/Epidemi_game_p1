@@ -4,62 +4,42 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include <math.h>
-#include <string.h>
+#include <stdlib.h>
 #include "enemies.h"
 #include "colors.h"
+#include "Player.h"
 //enemy creation(the array of enemies?)
-//enemies place on the arena,randomize
-//change E to stars
+//enemies place on the arena
 void create_enemies(Enemies enemies[]) {
-    enemies[0].enemy_name = 'E';
-    enemies[0].column_x = 2;
-    enemies[0].row_y = 10;
-    enemies[0].infected = false;
-
-    enemies[1].enemy_name = 'E';
-    enemies[1].column_x = 5;
-    enemies[1].row_y = 5;
-    enemies[1].infected = false;
-
-    enemies[2].enemy_name = 'E';
-    enemies[2].column_x = 7;
-    enemies[2].row_y = 15;
-    enemies[2].infected = false;
-
-    enemies[3].enemy_name = 'E';
-    enemies[3].column_x = 18;
-    enemies[3].row_y = 16;
-    enemies[3].infected = false;
-
-    enemies[4].enemy_name = 'E';
-    enemies[4].column_x = 13;
-    enemies[4].row_y = 2;
-    enemies[4].infected = false;
+    // i am doing the for loop for making random numbers for enemies position
+    // i also gonna use srand for getting different numbers every time(in main)
+    for (int i = 0; i < 5; i++) {
+        int min = 1;
+        int max = 20;
+        enemies[i].enemy_name = '*';
+        enemies[i].column_x = rand() % (max - min + 1) + min;
+        enemies[i].row_y = rand() % (max - min + 1) + min;
+        enemies[i].infected = false;
+        //should they have different transmission radius or should we randomize it?
+    }
 }
 
 //how do we infect them(is they within the transmission radius?)
 //here has to be player position instead of checking each point
-//current player position
-//enemies can infect each other
-void infection_status(int x, int y, Enemies enemies[]) {
+void infection_status(Player current_player, Enemies enemies[]) {
     double d;
 
     for (int i = 0; i < 5; i++) {
-        d = sqrt(pow(x - enemies[i].column_x, 2) +
-                 pow(y - enemies[i].row_y, 2));//pythagoras,radius def.
+        d = sqrt(pow(create_player().column_x - enemies[i].column_x, 2) +
+                 pow(create_player().row_y - enemies[i].row_y, 2));
         if (d < 3) {
             enemies[i].infected = true;
         }
     }
 }
-
 //change the enemy color
-//green=healthy
-//red=infected
-//
-
-
-
+//green = healthy
+//red = infected
 int count_infected(Enemies enemies[]) {
     int infected_count = 0;
     for (int i = 0; i < 5; i++) {

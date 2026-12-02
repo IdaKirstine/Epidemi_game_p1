@@ -1,9 +1,18 @@
-#include <stdlib.h>
+//
+// Created by Frede on 27-11-2026.
+//
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
 #include "EndScreen.h"
 #include "enemies.h"
 #include "goal.h"
 #include "Player.h"
+
+#include "arena.h"
+
+
 #include <ctype.h>
 
 #define x_arena 10 //fælles defineret arena, bredde. TÆNKER AT NAVNET SKAL VÆRE I CAPS
@@ -47,8 +56,30 @@ int main (void) {
 
         }
     }
+   // here is different enemies and theirs position
+    // they don't move
+    Enemies enemies[5];
+    create_enemies(enemies);
+    while (infected_count <3) {
+
+        printf("Enter movement (WASD):");
+        scanf("%c", &movement_input);
+
+        move_player(&current_player, movement_input);
+        printf(" %d, %d\n", movement_input);
+        // here we check how many enemies we infected
+        infection_status(current_player, enemies);
+        // here we changing the color of ones we infected
+        infected_count = count_infected(enemies);
+        //and here we compare player position, finish position and the number of infected
+        int outcome = the_result(infected_count, current_player);
+
+        //we have to call end screen only if outcome is 1 or 2
+        //need to fix it later
+        EndScreen(outcome);
     
     
+    }   
 
     // this is a player's position, has to be from current_position from Daniel
    // int x = 3;
@@ -89,22 +120,19 @@ int introduction () {
     that way we can make it print it exactly in the middle */
     char ready;//manipulate to lower,case letters, islower, include how to play game
 
-    while (1) {
 
-        printf("\033[1m-------------------------------------------------------------\n\033[m");
-        printf("\033[1m                         Game Name\n\033[m");
-        printf("        Play game? Press \033[32my\033[m for \033[32myes!\033[m, Press \033[31mn\033[m for \033[31mno\033[m :(\n");
-        printf("\033[1m-------------------------------------------------------------\n\033[m");
-        scanf(" %c", &ready);
 
-        if (ready == 'n') {
-            exit(0);
-        }
-        if (ready == 'y') {
-            return 1;
-        }
-    }
-}
+/*int main(void) {
+    introduction();
+    wash_hands ();
+    print_arena();
+
+    srand(time(NULL));
+*/
+
+    Player current_player = create_player();
+    int infected_count = 0;
+    char movement_input;
 
 //I want this function to clear the terminal, so it looks nice. Help
 //find universal method
@@ -159,21 +187,11 @@ void print_arena (char arena[x_arena][y_arena]) {
     }
 }
 
-    // here is different enemies and theirs position
-    // they don't move
-    Enemies enemies [5];
-    create_enemies(enemies);
-    // here we check how many enemies we infected
-    infection_status(x, y, enemies);
-    // here we changing the color of ones we infected
-    int infected_count = count_infected(enemies);
-    //and here we compare player position, finish position and the number of infected
-    int outcome = the_result(infected_count, x, y);
 
-    //we have to call end screen only if outcome is 1 or 2
-    //need to fix it later
-    EndScreen(outcome);
-}
+   
+   
+
+//har lidt rettet til, det her er en "ny" version, her er både Damiels, Mae og mine filler
 
 // adjusts the transmission radius depending on whether the user washed their hands or not (Olha, you can use this in the distance calculator)
 int transmission_radius_adjustment(char hands) {
@@ -195,6 +213,7 @@ int transmission_radius_adjustment(char hands) {
 
 
     
+
 
 
 
