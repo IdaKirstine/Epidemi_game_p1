@@ -11,22 +11,13 @@
 #include "Player.h"
 
 #include "arena.h"
-
-
 #include <ctype.h>
 
-#define x_arena 10 //fælles defineret arena, bredde. TÆNKER AT NAVNET SKAL VÆRE I CAPS
-#define y_arena 20 //fælles defineret arena,højde
-
-char washed_hands; // A global variable used to store the user's answer and adjust the transmission radius.
 
 
 // Function prototypes (moved out of main, but has to be moved into a .h)
 int transmission_radius_adjustment(char hands);
-int introduction ();
-void clear_screen ();
-int wash_hands ();
-void print_arena (char arena[x_arena][y_arena]);
+
 
 int main (void) {
     
