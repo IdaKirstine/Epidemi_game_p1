@@ -12,12 +12,14 @@
 
 
 Finish the_coordinates(void) {
-    const Finish finish_position = {.finish = 'F', .column_x = 20, .row_y = 20};
+    const Finish finish_position = {.finish = 'G', .column_x = 20, .row_y = 20};
     return finish_position;
 }
 //set the points (lose), (won), (continue)
 //count lives
 //has to be dependent on where the player is
+
+//splittes i 2: en til liv, og en til reached goal
 int the_result(int infected_count, Player current_player) {
 
     //we have to decide finish coordinates
@@ -32,10 +34,12 @@ int the_result(int infected_count, Player current_player) {
     //after that we are checking how many enemies we have infected yet, and if we are already at the finish
     if (infected_count > 2) {
         return 2;
-    } else if (infected_count < 3 && reached_finish) {
-        return 1;
-    } else {
-        return 0;
     }
+    if (infected_count < 3 && reached_finish) {
+        return 1;
+    }
+
+    return 0;
+
 }
 

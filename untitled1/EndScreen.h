@@ -5,6 +5,6 @@
 #ifndef UNTITLED_ENDSCREEN_H
 #define UNTITLED_ENDSCREEN_H
 
-void EndScreen(int outcome);
+int EndScreen(int outcome);
 
 #endif //UNTITLED_ENDSCREEN_H
