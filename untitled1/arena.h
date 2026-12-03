@@ -9,6 +9,7 @@
 char washed_hands;
 int introduction ();
 void clear_screen ();
+int game_instructions ();
 int wash_hands ();
 void print_arena (void);
 #endif //UNTITLED_ARENA_H

@@ -34,6 +34,7 @@ int main (void) {
         // generate board
 
         introduction();
+        game_instructions();
         wash_hands ();
         print_arena(); // skal lave et randomt game board. generation skal ske ved løkke
         //skal op i print arena()

@@ -49,6 +49,25 @@ void clear_screen() {
     printf("\033[1;1H\033[2J");
 }
 
+// Introduces the game, how to move and what the goal is.
+//Should we talk about how handwashing affects the transmissionradius - I think it makes more sense to put it at then end.
+// "Have an end note like: Notice how washing your hands made the game easier, why do you think that is?"
+int game_instructions() {
+    char ready;
+
+    while (1) {
+        printf("The point of the game is to illustrate the spread of bacteria during an epidemic.\n"
+               "Your character is infected and shown as a (P). To move left press a, to move right press d, to move upwards press w and to move downwards press s.\n"
+               "Be careful when you move, if you get to close to the enemies, you will infect them and loose a life\n"
+               "To win the game you want to reach the goal (g), while infecting no more than 3 people.\n"
+               "When you are ready to start the game, press r\n");
+        scanf(" %c", &ready);
+        if (tolower(ready) == 'r') {
+            return 1;
+        }
+    }
+}
+
 //Asking player if they want to wash their hands, if the player does then the function is true.
 int wash_hands() {
 
@@ -71,7 +90,7 @@ int wash_hands() {
     }
 }
 
-//prints arenq, 3 int, first x, then y,k=stacking
+//prints arena, 3 int, first x, then y, k=stacking
 void print_arena(void) {
     int i, j, k = 0;
     for (i = 0; i < x_arena; i++) {
