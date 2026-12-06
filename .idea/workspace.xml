@@ -26,12 +26,7 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="925d9d44-6701-4e6a-b342-9a25b849ba3f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/arena.c" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/arena.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/arena.h" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/arena.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/main.c" afterDir="false" />
-    </list>
+    <list default="true" id="925d9d44-6701-4e6a-b342-9a25b849ba3f" name="Changes" comment="game instructions" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -136,5 +131,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="game instructions" />
+    <option name="LAST_COMMIT_MESSAGE" value="game instructions" />
   </component>
 </project>
