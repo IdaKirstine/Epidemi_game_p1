@@ -8,7 +8,43 @@
 #include <stdlib.h>
 #include <ctype.h>
 
+char arena[x_arena][y_arena];
 
+    //assignment of the indexes with border!!!
+    for (int i = 0; i < x_arena; i++) { //rows
+
+        for (int j = 0; j < y_arena; j++) { //colums
+
+            //if-statements to create the border defined with '#'
+            if (i == 0 && j == 0) {
+                // if the first row is row 0, and we are in column 0. Then this is a border row
+                for (int k = j; k < y_arena; j++) {
+                    arena[i][j] = '#';
+                }
+            } //otherwise if neither i nor j is 0, then define the vertical borders and empty spaces for the middle
+            else if (i > 0 && j > 0) {
+                for (int k = j; k < y_arena; j++) {
+
+                    arena[i][0] = '#';
+                    arena[i][y_arena - 1] = '#';
+                    arena[i][j] = ' ';
+                }
+            }
+            else if (i == (x_arena - 1) && j == 0) { //bottom border (same as upper border)
+                for (int k = j; k < y_arena; j++) {
+                    arena[i][j] = '#';
+                }
+            }
+            else
+                arena[i][j] = '.'; //show mistake
+
+
+        }
+    }
+
+    print_arena(arena);
+
+/*
 char arena[x_arena][y_arena] = {
     {'-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'},
     {'-', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '-'},
@@ -21,6 +57,11 @@ char arena[x_arena][y_arena] = {
     {'-', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '-'},
     {'-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'},
 };
+*/
+
+
+
+
 
 int introduction() {
     /* Instead of printing spaces we can define the sice of the terminal,
@@ -92,6 +133,20 @@ int wash_hands() {
     }
 }
 
+//iterates through each element in the 2D array and prints
+void print_arena(char arena[x_arena][y_arena]) {
+    for (int i = 0; i < 10; i++) { //rows
+        for (int j = 0; j < 20; j++) { //colums
+            printf("%c ", arena[i][j]);
+        }
+        printf("\n"); // makes them stack
+    }
+}
+
+
+
+
+/*
 //prints arena, 3 int, first x, then y, k=stacking
 void print_arena(void) {
     int i, j, k = 0;
@@ -104,4 +159,4 @@ void print_arena(void) {
             }
         }
     }
-}
+}*/
