@@ -8,41 +8,21 @@
 #include <stdlib.h>
 #include <ctype.h>
 
-char arena[x_arena][y_arena];
 
+void initialize_arena(char arena[x_arena][y_arena]){
     //assignment of the indexes with border!!!
     for (int i = 0; i < x_arena; i++) { //rows
-
         for (int j = 0; j < y_arena; j++) { //colums
-
             //if-statements to create the border defined with '#'
-            if (i == 0 && j == 0) {
-                // if the first row is row 0, and we are in column 0. Then this is a border row
-                for (int k = j; k < y_arena; j++) {
-                    arena[i][j] = '#';
-                }
-            } //otherwise if neither i nor j is 0, then define the vertical borders and empty spaces for the middle
-            else if (i > 0 && j > 0) {
-                for (int k = j; k < y_arena; j++) {
-
-                    arena[i][0] = '#';
-                    arena[i][y_arena - 1] = '#';
-                    arena[i][j] = ' ';
-                }
+            if (i == 0 || i == x_arena - 1 || j == 0 || j == y_arena -1){
+                arena[i][j] = '#';
             }
-            else if (i == (x_arena - 1) && j == 0) { //bottom border (same as upper border)
-                for (int k = j; k < y_arena; j++) {
-                    arena[i][j] = '#';
-                }
+            else {
+                arena[i][j] = ' ';
             }
-            else
-                arena[i][j] = '.'; //show mistake
-
-
         }
     }
-
-    print_arena(arena);
+}   
 
 /*
 char arena[x_arena][y_arena] = {
@@ -117,7 +97,6 @@ int wash_hands() {
     while (1) {
         printf("Will you wash your hands today?\n");
         printf("Press \033[32my\033[m for \033[32myes!\033[m, Press \033[31mn\033[m for \033[31mno\033[m\n");
-        scanf("%c", &washed_hands);
 
         // loop to check the input, and handle invalid input, and give the user as many times to answer either 'y' or 'n'
         while (1) {
@@ -134,15 +113,29 @@ int wash_hands() {
 }
 
 //iterates through each element in the 2D array and prints
-void print_arena(char arena[x_arena][y_arena]) {
+void print_arena(char arena[x_arena][y_arena], Player current_player, Enemy enemies[]) {
+    char temp_arena[x_arena][y_arena];
+
+    //copy arena into temp_arena
     for (int i = 0; i < 10; i++) { //rows
         for (int j = 0; j < 20; j++) { //colums
-            printf("%c ", arena[i][j]);
+            temp_arena[i][j] = arena[i][j];
         }
-        printf("\n"); // makes them stack
     }
+
+//insert player into player's position
+    temp_arena[current_player.row_y][current_player.column.x] = 'REDP';
+
+    //insert enemies
+    for (int i = 0; i < number_of_enemies; i++){
+        temp_arena[enemies[i].row_y][enemies[i].column_x] = enemies[i].enemy_name;
+        }
 }
 
+    clear_screen();
+
+//måske farveskift herunder?
+//idk der mangler i hvertfald ting her
 
 
 
