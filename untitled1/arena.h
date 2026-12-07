@@ -4,12 +4,17 @@
 
 #ifndef UNTITLED_ARENA_H
 #define UNTITLED_ARENA_H
-#define x_arena 10 //fælles defineret arena, bredde
-#define y_arena 20 //fælles defineret arena,højde.
+// defined rows of arena (height)
+#define x_arena 10
+
+// defined columns of arena (width)
+#define y_arena 20
+
+
 char washed_hands;
 int introduction ();
 void clear_screen ();
 int game_instructions ();
 int wash_hands ();
-void print_arena (void);
+void print_arena (char arena[x_arena][y_arena]);
 #endif //UNTITLED_ARENA_H
