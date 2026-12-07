@@ -16,5 +16,5 @@ int introduction ();
 void clear_screen ();
 int game_instructions ();
 int wash_hands ();
-void print_arena (char arena[x_arena][y_arena]);
+void print_arena(char arena[x_arena][y_arena], Player current_player, Enemies enemies[]);
 #endif //UNTITLED_ARENA_H
