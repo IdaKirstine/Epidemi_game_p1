@@ -17,12 +17,12 @@
 int main (void) {
 
 
-    Player current_player = create_player(); //opretter spiller element
+    Player current_player = create_player(); //define player element
     int infected_count = 0; //tæller -> smides ind sammen med liv funktion
     char movement_input; //user input
     Enemies enemies[5];
     create_enemies(enemies);
-
+    srand(time(NULL)); //sørger for random er random
 
         // big loop with restart
     //basically the loop condition is that if the player wants to restart
@@ -38,7 +38,7 @@ int main (void) {
         wash_hands ();
         print_arena(); // skal lave et randomt game board. generation skal ske ved løkke
         //skal op i print arena()
-        srand(time(NULL)); //sørger for random er random
+       
 
         //testing game loop the one with movement
         // this could be made an individual function. What do we think? 
