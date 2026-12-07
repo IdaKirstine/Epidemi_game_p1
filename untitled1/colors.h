@@ -7,6 +7,7 @@
 
 #define RED "\033[31m"
 #define GREEN "\033[32m"
+#define BOLD "\033[1m"
 #define RESET "\033[0m"
 
 #endif //UNTITLED_COLORS_H
