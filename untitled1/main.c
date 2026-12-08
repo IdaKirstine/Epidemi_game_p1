@@ -12,6 +12,7 @@
 
 #include "arena.h"
 #include <ctype.h>
+#include <windows.h>
 
 
 int main (void) {
@@ -30,36 +31,41 @@ int main (void) {
     //the loop should run
     while (EndScreen() != 1) {
         //print introduction
-        //ask if want to wash hands
-        // generate board
-
         introduction();
         game_instructions();
-        wash_hands ();
-        print_arena(); // skal lave et randomt game board. generation skal ske ved løkke
-        //skal op i print arena()
+        
+        //ask if want to wash hands
+         wash_hands ();
+        
+        // generate board
+        char arena[x_arena][y_arena];
+        initialize_arena(arena);
+        print_arena(); 
        
-
         //testing game loop the one with movement
         // this could be made an individual function. What do we think? 
         // it would be smart, and keep main more clean
-        while (infected_count <3) //skal være individuel funktion
-            {
-            /*check for user key movement
-             *save the move
-             *check for obstacles within circle
-             *infect them
-             *check if reached goal
-             *if yes then cut to endscreen
-             *update the player's position (draw them in their new position)
-             *In that order more or less
-            */
-            //printf("Enter movement (WASD):");
+        while (infected_count < 3) //skal være individuel funktion
+        {
+            //check for user key movement
             scanf("%c", &movement_input); //input is scanned and is saved in input, space eliminates possible whitespace
-            move_player(&current_player,movement_input);//move_player funktion,input and current player send with
+            move_player(&current_player, movement_input);//move_player funktion,input and current player send with
 
-            // here we check how many enemies we infected
+            //check for obstacles within circle
+            // here we check how many enemies we infected if they are within our transmission circle
             infection_status(current_player, enemies);
+            
+             //infect them
+            //
+             //check if reached goal
+            int won = reached_goal(current_player, goal);
+             //if yes then cut to endscreen
+             //update the player's position (draw them in their new position)
+             //In that order more or less
+            
+           
+
+            
 
             // here we changing the color of ones we infected
             infected_count = count_infected(enemies);
@@ -75,7 +81,7 @@ int main (void) {
                 break;
             }
 
-            _sleep(300); // The loop waits 300 ms before looping again. Part of stdlib library
+            Sleep(300); // The loop waits 300 ms before looping again. Part of windows.h library
 
         }
     }
