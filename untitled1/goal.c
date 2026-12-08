@@ -33,14 +33,14 @@ int reached_goal(Player current_player, Finish finish_position){
 int the_result(int infected_count, Player current_player) {
 
     //we have to decide finish coordinates
-    Finish finish_position = the_coordinates();
+    Finish finish_position = the_coordinates(); // over i print arena
     //printf("Print Finish coordinates %d, %d\n", finish_position.row_y,
            //finish_position.column_x);
 
     //we have to compare the players position with finish position
-    bool reached_finish =
+  /*  bool reached_finish =
             current_player.row_y == finish_position.row_y &&
-            current_player.column_x == finish_position.column_x;
+            current_player.column_x == finish_position.column_x;*/
     //after that we are checking how many enemies we have infected yet, and if we are already at the finish
     if (infected_count > 2) {
         return 2;
