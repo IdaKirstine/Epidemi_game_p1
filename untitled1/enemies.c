@@ -14,7 +14,7 @@
 void create_enemy(Enemy enemies[]) {
     // i am doing the for loop for making random numbers for enemies position
     // i also gonna use srand for getting different numbers every time(in main)
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < number_of_enemies; i++) {
         int min = 1;
         int max = 20;
         enemies[i].enemy_name = '*';
@@ -35,7 +35,7 @@ void infection_status(Player current_player, Enemy enemies[], int r) {
     r = transmission_radius_adjustment();
     int d = 0;
 //create player??? vi bruger aldrig current player -> skal rettes
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < number_of_enemies; i++) {
         d = sqrt(pow(create_player().column_x - enemies[i].column_x, 2) +
                  pow(create_player().row_y - enemies[i].row_y, 2));
         if (d < r) {
@@ -50,7 +50,7 @@ void infection_status(Player current_player, Enemy enemies[], int r) {
 
 int count_infected(Enemy enemies[]) {
     int infected_count = 0;
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < number_of_enemies; i++) {
         if (enemies[i].infected == true) {
 
             infected_count++;
