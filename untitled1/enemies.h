@@ -6,6 +6,8 @@
 #include <stdbool.h>
 #include "Player.h"
 
+#define number_of_enemies 5
+
 typedef struct {
     char enemy_name;
     int column_x;
