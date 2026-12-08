@@ -31,14 +31,14 @@ void create_enemy(Enemy enemies[]) {
 //how do we infect them(is they within the transmission radius?)
 //here has to be player position instead of checking each point
 
-void infection_status(Player current_player, Enemy enemies[], int r) {
-    r = transmission_radius_adjustment();
+void infection_status(Player current_player, Enemy enemies[]) {
+
     int d = 0;
 //create player??? vi bruger aldrig current player -> skal rettes
     for (int i = 0; i < number_of_enemies; i++) {
         d = sqrt(pow(create_player().column_x - enemies[i].column_x, 2) +
                  pow(create_player().row_y - enemies[i].row_y, 2));
-        if (d < r) {
+        if (d < transmission_radius_adjustment()) {
             enemies[i].infected = true;
         }
     }
@@ -55,15 +55,15 @@ int count_infected(Enemy enemies[]) {
 
             infected_count++;
             //printf(RED "%c\n" RESET, enemies[i].enemy_name);
-            Sleep(900);
+            //Sleep(900);
 
-            printf(BLUE "%c\n" RESET, enemies[i].enemy_name);
+            //printf(BLUE "%c\n" RESET, enemies[i].enemy_name);
             
         } else {
-            printf(GREEN "%c\n" RESET, enemies[i].enemy_name);
+            //printf(GREEN "%c\n" RESET, enemies[i].enemy_name);
         }
     }
-    printf("The number of infected enemies are: %d\n", infected_count);
+
     
     return infected_count;
 }

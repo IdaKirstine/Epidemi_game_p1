@@ -12,6 +12,7 @@
 #include <ctype.h>
 #include <conio.h>
 
+char washed_hands;
 
 void initialize_arena(char arena[y_arena][x_arena]){
     //assignment of the indexes with border!!!
@@ -53,11 +54,11 @@ int introduction() {
     char ready; 
 
     while (1) {
-        printf("BOLD-------------------------------------------------------------\nRESET");
-        printf("BOLD                         Game NameRESET");
+        printf(BOLD"-------------------------------------------------------------\n"RESET);
+        printf(BOLD"                        Game Name"RESET);
         printf(
-            "        Play game? Press GREENyRESET for GREENyes!RESET, Press REDnRESET for REDnoRESET :(\n");
-        printf("BOLD-------------------------------------------------------------\nRESET");
+            "        Play game? Press GREENyRESET for GREENyes!RESET, Press REDnRESET for REDno :(\n"RESET);
+        printf(BOLD"-------------------------------------------------------------\n"RESET);
         scanf(" %c", &ready);
 
         if (tolower(ready) == 'n') {
@@ -112,44 +113,45 @@ int wash_hands() {
 }
 
 //iterates through each element in the 2D array and prints
-void generate_arena(char arena[y_arena][x_arena], Player current_player, Enemy enemies[]) {
+void generate_arena(char arena[y_arena][x_arena], Player current_player, Enemy enemies[], Goal goal) {
 
-    //temporary arena
-    char temp_arena[y_arena][x_arena];
-
-    //copy arena into temp_arena
-    for (int i = 0; i < y_arena; i++) { //rows
-        for (int j = 0; j < x_arena; j++) { //colums
-            temp_arena[i][j] = arena[i][j];
-        }
-    }
+    initialize_arena(arena);
 
 //insert player into player's position
-    temp_arena[current_player.row_y][current_player.column.x] = 'P';
+    arena[current_player.row_y][current_player.column_x] = 'P';
 
     //insert enemies
     for (int i = 0; i < number_of_enemies; i++){
-        temp_arena[enemies[i].row_y][enemies[i].column_x] = enemies[i].enemy_name;
+        arena[enemies[i].row_y][enemies[i].column_x] = enemies[i].enemy_name;
         }
 
     //for generation of goal
-    Goal goal = goal_coordinates();
-    temp_arena[goal.row_y][goal.column_x] = goal.goal_symbol;
+
+    arena[goal.row_y][goal.column_x] = goal.goal_symbol;
 
     //clear screen with library conio.h
-    clrscr();
+    system("cls");
 
-    print_arena(temp_arena);
-    
 }
 
 //LAV FUNKTION DER OPDATERE ARENA   
 
 //prints arena, iterates through each index in 2D array
 void print_arena(char arena[y_arena][x_arena]) {
-    for (i = 0; i < y_arena; i++) {
-        for (j = 0; j < x_arena; j++) {
-            printf(" %c", arena[i][j]);
+    printf("\e[?25l");
+
+    for (int i = 0; i < y_arena; i++) {
+        for (int j = 0; j < x_arena; j++) {
+            if (arena[i][j] == '*') {
+
+                printf(GREEN"%c"RESET, arena[i][j]);
+            }
+            else if (arena[i][j] == 'P') {
+                printf(RED"%c"RESET, arena[i][j]);
+            }
+            else {
+                printf(" %c", arena[i][j]);
+            }
         } printf("\n");
     }
 }

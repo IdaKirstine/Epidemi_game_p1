@@ -6,6 +6,7 @@
 #include <stdbool.h>
 #include "Player.h"
 
+
 #define number_of_enemies 5
 
 typedef struct {
@@ -18,7 +19,7 @@ typedef struct {
 
 void create_enemy(Enemy enemies[]);
 
-void infection_status(Player current_player, Enemy enemies[], int r);
+void infection_status(Player current_player, Enemy enemies[]);
 
 
 int count_infected(Enemy enemies[]);

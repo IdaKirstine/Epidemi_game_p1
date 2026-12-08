@@ -11,7 +11,7 @@
 # =============================================================================
 
 # =============================================================================
-# Project: epidemic_game_p1
+# Project: untitled1
 # Configurations: Debug
 # =============================================================================
 
@@ -39,50 +39,260 @@ include CMakeFiles/rules.ninja
 #############################################
 # Logical path to working directory; prefix for absolute paths.
 
-cmake_ninja_workdir = C$:/Users/idaki/CLionProjects/untitled1/cmake-build-debug/
+cmake_ninja_workdir = C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/cmake-build-debug/
 # =============================================================================
-# Object build statements for EXECUTABLE target untitled1
+# Object build statements for EXECUTABLE target main
 
 
 #############################################
-# Order-only phony target for untitled1
+# Order-only phony target for main
 
-build cmake_object_order_depends_target_untitled1: phony || .
+build cmake_object_order_depends_target_main: phony || cmake_object_order_depends_target_Endscreen cmake_object_order_depends_target_Player_creation cmake_object_order_depends_target_Player_movement cmake_object_order_depends_target_arena cmake_object_order_depends_target_enemies cmake_object_order_depends_target_goal
 
-build CMakeFiles/untitled1.dir/main.c.obj: C_COMPILER__untitled1_unscanned_Debug C$:/Users/idaki/CLionProjects/untitled1/main.c || cmake_object_order_depends_target_untitled1
+build CMakeFiles/main.dir/main.c.obj: C_COMPILER__main_unscanned_Debug C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/main.c || cmake_object_order_depends_target_main
   CONFIG = Debug
-  DEP_FILE = CMakeFiles\untitled1.dir\main.c.obj.d
+  DEP_FILE = CMakeFiles\main.dir\main.c.obj.d
   FLAGS = -g -std=gnu11 -fdiagnostics-color=always
-  OBJECT_DIR = CMakeFiles\untitled1.dir
-  OBJECT_FILE_DIR = CMakeFiles\untitled1.dir
-  TARGET_SUPPORT_DIR = CMakeFiles\untitled1.dir
+  OBJECT_DIR = CMakeFiles\main.dir
+  OBJECT_FILE_DIR = CMakeFiles\main.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\main.dir
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target untitled1
+# Link build statements for EXECUTABLE target main
 
 
 #############################################
-# Link the executable untitled1.exe
+# Link the executable main.exe
 
-build untitled1.exe: C_EXECUTABLE_LINKER__untitled1_Debug CMakeFiles/untitled1.dir/main.c.obj
+build main.exe: C_EXECUTABLE_LINKER__main_Debug CMakeFiles/main.dir/main.c.obj | libarena.a libPlayer_movement.a libPlayer_creation.a libEndscreen.a libgoal.a libenemies.a || libEndscreen.a libPlayer_creation.a libPlayer_movement.a libarena.a libenemies.a libgoal.a
   CONFIG = Debug
   FLAGS = -g
-  LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
-  OBJECT_DIR = CMakeFiles\untitled1.dir
+  LINK_LIBRARIES = libarena.a  libPlayer_movement.a  libPlayer_creation.a  libEndscreen.a  libgoal.a  libenemies.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+  OBJECT_DIR = CMakeFiles\main.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_FILE = untitled1.exe
-  TARGET_IMPLIB = libuntitled1.dll.a
-  TARGET_PDB = untitled1.exe.dbg
-  TARGET_SUPPORT_DIR = CMakeFiles\untitled1.dir
+  TARGET_FILE = main.exe
+  TARGET_IMPLIB = libmain.dll.a
+  TARGET_PDB = main.exe.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\main.dir
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target arena
+
+
+#############################################
+# Order-only phony target for arena
+
+build cmake_object_order_depends_target_arena: phony || .
+
+build CMakeFiles/arena.dir/arena.c.obj: C_COMPILER__arena_unscanned_Debug C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/arena.c || cmake_object_order_depends_target_arena
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\arena.dir\arena.c.obj.d
+  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\arena.dir
+  OBJECT_FILE_DIR = CMakeFiles\arena.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\arena.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target arena
+
+
+#############################################
+# Link the static library libarena.a
+
+build libarena.a: C_STATIC_LIBRARY_LINKER__arena_Debug CMakeFiles/arena.dir/arena.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
+  OBJECT_DIR = CMakeFiles\arena.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = libarena.a
+  TARGET_PDB = arena.a.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\arena.dir
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target Player_movement
+
+
+#############################################
+# Order-only phony target for Player_movement
+
+build cmake_object_order_depends_target_Player_movement: phony || .
+
+build CMakeFiles/Player_movement.dir/Player_movement.c.obj: C_COMPILER__Player_movement_unscanned_Debug C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/Player_movement.c || cmake_object_order_depends_target_Player_movement
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\Player_movement.dir\Player_movement.c.obj.d
+  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\Player_movement.dir
+  OBJECT_FILE_DIR = CMakeFiles\Player_movement.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\Player_movement.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target Player_movement
+
+
+#############################################
+# Link the static library libPlayer_movement.a
+
+build libPlayer_movement.a: C_STATIC_LIBRARY_LINKER__Player_movement_Debug CMakeFiles/Player_movement.dir/Player_movement.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
+  OBJECT_DIR = CMakeFiles\Player_movement.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = libPlayer_movement.a
+  TARGET_PDB = Player_movement.a.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\Player_movement.dir
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target Player_creation
+
+
+#############################################
+# Order-only phony target for Player_creation
+
+build cmake_object_order_depends_target_Player_creation: phony || .
+
+build CMakeFiles/Player_creation.dir/Player_creation.c.obj: C_COMPILER__Player_creation_unscanned_Debug C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/Player_creation.c || cmake_object_order_depends_target_Player_creation
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\Player_creation.dir\Player_creation.c.obj.d
+  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\Player_creation.dir
+  OBJECT_FILE_DIR = CMakeFiles\Player_creation.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\Player_creation.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target Player_creation
+
+
+#############################################
+# Link the static library libPlayer_creation.a
+
+build libPlayer_creation.a: C_STATIC_LIBRARY_LINKER__Player_creation_Debug CMakeFiles/Player_creation.dir/Player_creation.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
+  OBJECT_DIR = CMakeFiles\Player_creation.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = libPlayer_creation.a
+  TARGET_PDB = Player_creation.a.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\Player_creation.dir
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target Endscreen
+
+
+#############################################
+# Order-only phony target for Endscreen
+
+build cmake_object_order_depends_target_Endscreen: phony || .
+
+build CMakeFiles/Endscreen.dir/Endscreen.c.obj: C_COMPILER__Endscreen_unscanned_Debug C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/Endscreen.c || cmake_object_order_depends_target_Endscreen
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\Endscreen.dir\Endscreen.c.obj.d
+  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\Endscreen.dir
+  OBJECT_FILE_DIR = CMakeFiles\Endscreen.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\Endscreen.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target Endscreen
+
+
+#############################################
+# Link the static library libEndscreen.a
+
+build libEndscreen.a: C_STATIC_LIBRARY_LINKER__Endscreen_Debug CMakeFiles/Endscreen.dir/Endscreen.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
+  OBJECT_DIR = CMakeFiles\Endscreen.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = libEndscreen.a
+  TARGET_PDB = Endscreen.a.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\Endscreen.dir
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target goal
+
+
+#############################################
+# Order-only phony target for goal
+
+build cmake_object_order_depends_target_goal: phony || .
+
+build CMakeFiles/goal.dir/goal.c.obj: C_COMPILER__goal_unscanned_Debug C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/goal.c || cmake_object_order_depends_target_goal
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\goal.dir\goal.c.obj.d
+  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\goal.dir
+  OBJECT_FILE_DIR = CMakeFiles\goal.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\goal.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target goal
+
+
+#############################################
+# Link the static library libgoal.a
+
+build libgoal.a: C_STATIC_LIBRARY_LINKER__goal_Debug CMakeFiles/goal.dir/goal.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
+  OBJECT_DIR = CMakeFiles\goal.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = libgoal.a
+  TARGET_PDB = goal.a.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\goal.dir
+
+# =============================================================================
+# Object build statements for STATIC_LIBRARY target enemies
+
+
+#############################################
+# Order-only phony target for enemies
+
+build cmake_object_order_depends_target_enemies: phony || .
+
+build CMakeFiles/enemies.dir/enemies.c.obj: C_COMPILER__enemies_unscanned_Debug C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/enemies.c || cmake_object_order_depends_target_enemies
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles\enemies.dir\enemies.c.obj.d
+  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
+  OBJECT_DIR = CMakeFiles\enemies.dir
+  OBJECT_FILE_DIR = CMakeFiles\enemies.dir
+  TARGET_SUPPORT_DIR = CMakeFiles\enemies.dir
+
+
+# =============================================================================
+# Link build statements for STATIC_LIBRARY target enemies
+
+
+#############################################
+# Link the static library libenemies.a
+
+build libenemies.a: C_STATIC_LIBRARY_LINKER__enemies_Debug CMakeFiles/enemies.dir/enemies.c.obj
+  CONFIG = Debug
+  LANGUAGE_COMPILE_FLAGS = -g
+  OBJECT_DIR = CMakeFiles\enemies.dir
+  POST_BUILD = cd .
+  PRE_LINK = cd .
+  TARGET_FILE = libenemies.a
+  TARGET_PDB = enemies.a.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles\enemies.dir
 
 
 #############################################
 # Utility command for edit_cache
 
 build CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\idaki\CLionProjects\untitled1\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" -E echo "No interactive CMake dialog available.""
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\idaki\CLionProjects\Epidemi_game_p1_3\untitled1\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" -E echo "No interactive CMake dialog available.""
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -93,7 +303,7 @@ build edit_cache: phony CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\idaki\CLionProjects\untitled1\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" --regenerate-during-build -SC:\Users\idaki\CLionProjects\untitled1 -BC:\Users\idaki\CLionProjects\untitled1\cmake-build-debug"
+  COMMAND = C:\WINDOWS\system32\cmd.exe /C "cd /D C:\Users\idaki\CLionProjects\Epidemi_game_p1_3\untitled1\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\cmake\win\x64\bin\cmake.exe" --regenerate-during-build -SC:\Users\idaki\CLionProjects\Epidemi_game_p1_3\untitled1 -BC:\Users\idaki\CLionProjects\Epidemi_game_p1_3\untitled1\cmake-build-debug"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -103,7 +313,19 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 # =============================================================================
 # Target aliases.
 
-build untitled1: phony untitled1.exe
+build Endscreen: phony libEndscreen.a
+
+build Player_creation: phony libPlayer_creation.a
+
+build Player_movement: phony libPlayer_movement.a
+
+build arena: phony libarena.a
+
+build enemies: phony libenemies.a
+
+build goal: phony libgoal.a
+
+build main: phony main.exe
 
 # =============================================================================
 # Folder targets.
@@ -111,16 +333,9 @@ build untitled1: phony untitled1.exe
 # =============================================================================
 
 #############################################
-# Folder: C:/Users/idaki/CLionProjects/untitled1/cmake-build-debug
+# Folder: C:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/cmake-build-debug
 
-build codegen: phony
-
-# =============================================================================
-
-#############################################
-# Folder: C:/Users/idaki/CLionProjects/untitled1/cmake-build-debug
-
-build all: phony untitled1.exe
+build all: phony main.exe libarena.a libPlayer_movement.a libPlayer_creation.a libEndscreen.a libgoal.a libenemies.a
 
 # =============================================================================
 # Built-in targets
@@ -129,14 +344,14 @@ build all: phony untitled1.exe
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja C$:/Users/idaki/CLionProjects/untitled1/cmake-build-debug/cmake_install.cmake: RERUN_CMAKE | C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/WindowsPaths.cmake C$:/Users/idaki/CLionProjects/untitled1/CMakeLists.txt CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeRCCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake
+build build.ninja C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/cmake-build-debug/cmake_install.cmake: RERUN_CMAKE | C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/WindowsPaths.cmake C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/CMakeLists.txt CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeCXXCompiler.cmake CMakeFiles/4.3.1/CMakeRCCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/WindowsPaths.cmake C$:/Users/idaki/CLionProjects/untitled1/CMakeLists.txt CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeRCCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake: phony
+build C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCXXInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeGenericSystem.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeRCInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Compiler/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCXXLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Linker/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-C.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-CXX-ABI.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU-CXX.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-GNU.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-Initialize.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows-windres.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/Windows.cmake C$:/Program$ Files/JetBrains/CLion$ 2026.2.3.1/bin/cmake/win/x64/share/cmake-4.3/Modules/Platform/WindowsPaths.cmake C$:/Users/idaki/CLionProjects/Epidemi_game_p1_3/untitled1/CMakeLists.txt CMakeCache.txt CMakeFiles/4.3.1/CMakeCCompiler.cmake CMakeFiles/4.3.1/CMakeCXXCompiler.cmake CMakeFiles/4.3.1/CMakeRCCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake: phony
 
 
 #############################################

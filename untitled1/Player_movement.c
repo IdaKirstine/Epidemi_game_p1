@@ -1,5 +1,7 @@
 #include "Player.h"
 #include <stdio.h>
+#include "arena.h"
+#include <ctype.h>
 //we include player_creations
 
 
@@ -16,7 +18,7 @@ void move_player(Player *p, char movement_input) {
     int column_x_change = 0; //player position change x coordinate
 
     //2. the following switch takes input in char, and returns changes in either row_y_change or columns_x_change
-    switch (movement_input) { 
+    switch (tolower(movement_input)) {
         case 'w': //up
             row_y_change = -1;
             break;
@@ -29,7 +31,7 @@ void move_player(Player *p, char movement_input) {
         case 'd': //right
             column_x_change = +1;
             break;
-        default 
+        default :
             break;
     } //returns changes
 

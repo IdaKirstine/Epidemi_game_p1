@@ -12,7 +12,7 @@
 
 
 Goal goal_coordinates(void) {
-    const Goal goal_position = {.goal_symbol = 'G', .column_x = 18, .row_y = 18};
+    const Goal goal_position = {.goal_symbol = 'G', .column_x = 13, .row_y = 8};
     return goal_position;
 }
 //set the points (lose), (won), (continue)
@@ -31,9 +31,9 @@ int count_lives(int infected_count) {
 //splittes i 2: en til liv, og en til reached goal
 int reached_goal(Player current_player, Goal goal_position){
 // compare the player's coordinates, with the goal's coordinates
-    if (current_player.row_y == goal_position.row_y && current_player.column_x == goal_position.column_x){
+    if (current_player.row_y == goal_position.row_y && current_player.column_x == goal_position.column_x) {
         return 1; //true, the goal has been reached by the player.
-
+    }
     return 0;
 }
 
@@ -56,4 +56,3 @@ int the_result(int infected_count, Player current_player) {
 
 }
 */
-

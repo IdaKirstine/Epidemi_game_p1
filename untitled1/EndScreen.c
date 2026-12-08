@@ -8,7 +8,7 @@
 #include "EndScreen.h"
 #include "colors.h"
 #include <ctype.h>
-#inculde "arena.h"
+#include "arena.h"
 
 
 int EndScreen(int outcome) {

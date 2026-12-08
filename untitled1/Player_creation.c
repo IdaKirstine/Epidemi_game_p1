@@ -2,6 +2,7 @@
 
 #include "arena.h"
 #include "Player.h"
+#include <ctype.h>
 
 
 //1. Player start-position, ask group next time
@@ -22,11 +23,9 @@ Player create_player(void) {
 int transmission_radius_adjustment() {
     int radius = 3; // default radius
 
-    if (washed_hands == 'y') {
+    if (tolower(washed_hands) == 'y') {
         radius = 1; // shirnk radius
         return radius;
     }
-    if (washed_hands == 'n') {
-        return radius; // maintian original size
-    }
+    return radius; // maintian original size
 }
