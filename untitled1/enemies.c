@@ -28,7 +28,7 @@ void create_enemies(Enemies enemies[]) {
 //here has to be player position instead of checking each point
 void infection_status(Player current_player, Enemies enemies[]) {
     double d;
-
+//create player??? vi bruger aldrig current player -> skal rettes
     for (int i = 0; i < 5; i++) {
         d = sqrt(pow(create_player().column_x - enemies[i].column_x, 2) +
                  pow(create_player().row_y - enemies[i].row_y, 2));
