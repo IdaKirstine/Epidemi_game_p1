@@ -8,6 +8,7 @@
 #include "enemies.h"
 #include "colors.h"
 #include "Player.h"
+#include <windows.h>
 //enemy creation(the array of enemies?)
 //enemies place on the arena
 void create_enemies(Enemies enemies[]) {
@@ -26,35 +27,41 @@ void create_enemies(Enemies enemies[]) {
 
 //how do we infect them(is they within the transmission radius?)
 //here has to be player position instead of checking each point
-// skal også tage transmisison radius som input, fordi hvis den ændre sig så skal d også tage højde fpr forskellige værider -> rettes
-void infection_status(Player current_player, Enemies enemies[]) {
-    double d;
+
+void infection_status(Player current_player, Enemies enemies[], int r) {
+    r = transmission_radius_adjustment();
+    int d = 0;
 //create player??? vi bruger aldrig current player -> skal rettes
     for (int i = 0; i < 5; i++) {
         d = sqrt(pow(create_player().column_x - enemies[i].column_x, 2) +
                  pow(create_player().row_y - enemies[i].row_y, 2));
-        if (d < 3) {
+        if (d < r) {
             enemies[i].infected = true;
         }
     }
 }
 //change the enemy color
-//green = healthy
+//green = susceptible
 //red = infected
+// blue = recovered
 
-// this needs to be changes to count how many we have infected -> using the function ovenover and the transmission circle
-// we also need a seperate function or maybe in this to change the color over time or iterations -> rettes
 int count_infected(Enemies enemies[]) {
     int infected_count = 0;
     for (int i = 0; i < 5; i++) {
         if (enemies[i].infected == true) {
             infected_count++;
-            printf(RED "%c\n" RESET, enemies[i].enemy_name);
+            //printf(RED "%c\n" RESET, enemies[i].enemy_name);
+            Sleep(900);
+
+            printf(BLUE "%c\n" RESET, enemies[i].enemy_name);
+            
         } else {
             printf(GREEN "%c\n" RESET, enemies[i].enemy_name);
         }
     }
     printf("The number of infected enemies are: %d\n", infected_count);
-    //connect to goal.c
+    
     return infected_count;
 }
+
+
