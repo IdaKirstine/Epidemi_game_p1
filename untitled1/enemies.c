@@ -26,6 +26,7 @@ void create_enemies(Enemies enemies[]) {
 
 //how do we infect them(is they within the transmission radius?)
 //here has to be player position instead of checking each point
+// skal også tage transmisison radius som input, fordi hvis den ændre sig så skal d også tage højde fpr forskellige værider -> rettes
 void infection_status(Player current_player, Enemies enemies[]) {
     double d;
 //create player??? vi bruger aldrig current player -> skal rettes
