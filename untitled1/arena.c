@@ -130,9 +130,15 @@ void print_arena(char arena[x_arena][y_arena], Player current_player, Enemy enem
     for (int i = 0; i < number_of_enemies; i++){
         temp_arena[enemies[i].row_y][enemies[i].column_x] = enemies[i].enemy_name;
         }
-}
+
+    //for generation of goal
+    Finish goal = the_coordinates();
+    temp_arena[goal.row_y][goal.column_x] = goal.finish;
 
     clear_screen();
+}
+
+    
 
 //måske farveskift herunder?
 //idk der mangler i hvertfald ting her
