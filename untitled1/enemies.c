@@ -21,6 +21,7 @@ void create_enemy(Enemy enemies[]) {
         enemies[i].column_x = rand() % (max - min + 1) + min;
         enemies[i].row_y = rand() % (max - min + 1) + min;
         enemies[i].infected = false;
+        enemies[i].transmission_radius = 3; // enemies skal kunne smitte hinanden
         //should they have different transmission radius or should we randomize it?
 
         //make sure they dont generate on the goal or the player starting position
@@ -51,6 +52,7 @@ int count_infected(Enemy enemies[]) {
     int infected_count = 0;
     for (int i = 0; i < 5; i++) {
         if (enemies[i].infected == true) {
+
             infected_count++;
             //printf(RED "%c\n" RESET, enemies[i].enemy_name);
             Sleep(900);
