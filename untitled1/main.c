@@ -15,14 +15,8 @@
 #include <windows.h>
 
 
-int main (void) {
-
-
-    Player current_player = create_player(); //define player element
-    int infected_count = 0; //tæller -> smides ind sammen med liv funktion
-    char movement_input; //user input
-    Enemies enemies[5];
-    create_enemies(enemies);
+int main (void) }
+    
     srand(time(NULL)); //sørger for random er random
 
         // big loop with restart
@@ -30,6 +24,16 @@ int main (void) {
     // some end screen function returning int and returning false (0)
     //the loop should run
     while (EndScreen() != 1) {
+    //initialization of game elements
+        
+        Player current_player = create_player(); //define player element
+        int infected_count = 0; //tæller -> smides ind sammen med liv funktion
+        char movement_input; //user input
+        Enemy enemies[number_of_enemies];
+        create_enemy(enemies);
+        Goal goal_position = goal_coordinates();
+
+        
         //print introduction
         introduction();
         game_instructions();
@@ -38,9 +42,11 @@ int main (void) {
          wash_hands ();
         
         // generate board
-        char arena[x_arena][y_arena];
+        char arena[y_arena][x_arena];
         initialize_arena(arena);
-        print_arena(); 
+        generate_arena(); 
+
+        print_arena();
        
         //testing game loop the one with movement
         // this could be made an individual function. What do we think? 
@@ -57,8 +63,8 @@ int main (void) {
             
              //infect them
             //
-             //check if reached goal
-            int won = reached_goal(current_player, goal);
+             //check if reached goal. skal have goal positions
+            int won = reached_goal(current_player, goal_positions);
              //if yes then cut to endscreen
              //update the player's position (draw them in their new position)
              //In that order more or less
