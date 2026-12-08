@@ -11,7 +11,7 @@
 #include <windows.h>
 //enemy creation(the array of enemies?)
 //enemies place on the arena
-void create_enemies(Enemies enemies[]) {
+void create_enemy(Enemy enemies[]) {
     // i am doing the for loop for making random numbers for enemies position
     // i also gonna use srand for getting different numbers every time(in main)
     for (int i = 0; i < 5; i++) {
@@ -28,7 +28,7 @@ void create_enemies(Enemies enemies[]) {
 //how do we infect them(is they within the transmission radius?)
 //here has to be player position instead of checking each point
 
-void infection_status(Player current_player, Enemies enemies[], int r) {
+void infection_status(Player current_player, Enemy enemies[], int r) {
     r = transmission_radius_adjustment();
     int d = 0;
 //create player??? vi bruger aldrig current player -> skal rettes
@@ -45,7 +45,7 @@ void infection_status(Player current_player, Enemies enemies[], int r) {
 //red = infected
 // blue = recovered
 
-int count_infected(Enemies enemies[]) {
+int count_infected(Enemy enemies[]) {
     int infected_count = 0;
     for (int i = 0; i < 5; i++) {
         if (enemies[i].infected == true) {
