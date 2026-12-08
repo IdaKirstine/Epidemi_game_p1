@@ -12,9 +12,15 @@
 
 #include "arena.h"
 #include <ctype.h>
+#include <windows.h>
 
 
-int main (void) {
+
+int main (void) }
+    
+    srand(time(NULL)); //sørger for random er random
+
+
 
 
     Player current_player = create_player(); //opretter spiller element
@@ -25,27 +31,46 @@ int main (void) {
     create_enemies(enemies);
 
 
+
         // big loop with restart
     //basically the loop condition is that if the player wants to restart
     // some end screen function returning int and returning false (0)
     //the loop should run
     while (EndScreen() != 1) {
-        //print introduction
-        //ask if want to wash hands
-        // generate board
+    //initialization of game elements
+        
+        Player current_player = create_player(); //define player element
+        int infected_count = 0; //tæller -> smides ind sammen med liv funktion
+        char movement_input; //user input
+        Enemy enemies[number_of_enemies];
+        create_enemy(enemies);
+        Goal goal_position = goal_coordinates();
 
+        
+        //print introduction
         introduction();
         game_instructions();
-        wash_hands ();
-        print_arena(); // skal lave et randomt game board. generation skal ske ved løkke
-        //skal op i print arena()
-        srand(time(NULL)); //sørger for random er random
+        
+        //ask if want to wash hands
+         wash_hands ();
+        
+        // generate board
+        char arena[y_arena][x_arena];
+        initialize_arena(arena);
+        generate_arena(); 
 
+        print_arena();
+       
         //testing game loop the one with movement
         // this could be made an individual function. What do we think? 
         // it would be smart, and keep main more clean
-        while (Lives > 0) //skal være individuel funktion
-            {
+
+        while (infected_count < 3) //skal være individuel funktion
+        {
+            //check for user key movement
+
+        //while (Lives > 0) //skal være individuel funktion
+            //{
             /*check for user key movement
              *save the move
              *check for obstacles within circle
@@ -56,11 +81,25 @@ int main (void) {
              *In that order more or less
             */
             //printf("Enter movement (WASD):");
-            scanf("%c", &movement_input); //input is scanned and is saved in input, space eliminates possible whitespace
-            move_player(&current_player,movement_input);//move_player funktion,input and current player send with
 
-            // here we check how many enemies we infected
+            scanf("%c", &movement_input); //input is scanned and is saved in input, space eliminates possible whitespace
+            move_player(&current_player, movement_input);//move_player funktion,input and current player send with
+
+            //check for obstacles within circle
+            // here we check how many enemies we infected if they are within our transmission circle
             infection_status(current_player, enemies);
+            
+             //infect them
+            //
+             //check if reached goal. skal have goal positions
+            int won = reached_goal(current_player, goal_positions);
+             //if yes then cut to endscreen
+             //update the player's position (draw them in their new position)
+             //In that order more or less
+            
+           
+
+            
 
             // here we changing the color of ones we infected
             infected_count = count_infected(enemies);
@@ -81,7 +120,7 @@ int main (void) {
                 break;
             }
 
-            _sleep(300); // The loop waits 300 ms before looping again. Part of stdlib library
+            Sleep(300); // The loop waits 300 ms before looping again. Part of windows.h library
 
         }
     }

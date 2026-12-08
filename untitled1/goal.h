@@ -9,15 +9,20 @@
 //define finish
 
 typedef struct {
-    char finish;
+    char goal_symbol;
     int column_x;
     int row_y;
-} Finish;
+} Goal;
 
-Finish the_coordinates(void);
+Goal goal_coordinates(void);
+int reached_goal(Player current_player, Goal goal_position);
+
+
+//int the_result(int infected_count, Player current_player);
 
 int count_lives(int infected_count);
 
 int the_result(int infected_count, Player current_player);
+
 
 #endif //UNTITLED_GOAL_H
