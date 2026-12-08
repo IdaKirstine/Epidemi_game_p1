@@ -12,11 +12,12 @@ typedef struct {
     int row_y;
     bool infected;
     int transmission_radius;
-} Enemies;
+} Enemy;
 
-void create_enemies(Enemies enemies[]);
+void create_enemy(Enemy enemies[]);
 
-void infection_status(Player current_player, Enemies enemies[]);
+void infection_status(Player current_player, Enemy enemies[], int r);
 
-int count_infected(Enemies enemies[]);
+
+int count_infected(Enemy enemies[]);
 #endif //UNTITLED_ENEMIES_H
