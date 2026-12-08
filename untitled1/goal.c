@@ -16,7 +16,16 @@ Goal goal_coordinates(void) {
     return goal_position;
 }
 //set the points (lose), (won), (continue)
-//count lives
+// Count how many lives the player has left
+int count_lives(int infected_count) {
+    int lives = 3 - infected_count;
+
+    if (lives < 0) {
+        lives = 0;
+    }
+
+    return lives;
+}
 //has to be dependent on where the player is
 
 //splittes i 2: en til liv, og en til reached goal

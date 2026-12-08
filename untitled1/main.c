@@ -15,9 +15,22 @@
 #include <windows.h>
 
 
+
 int main (void) }
     
     srand(time(NULL)); //sørger for random er random
+
+
+
+
+    Player current_player = create_player(); //opretter spiller element
+    int infected_count = 0; //tæller -> smides ind sammen med liv funktion
+    int lives = 3;
+    char movement_input; //user input
+    Enemies enemies[5];
+    create_enemies(enemies);
+
+
 
         // big loop with restart
     //basically the loop condition is that if the player wants to restart
@@ -51,9 +64,24 @@ int main (void) }
         //testing game loop the one with movement
         // this could be made an individual function. What do we think? 
         // it would be smart, and keep main more clean
+
         while (infected_count < 3) //skal være individuel funktion
         {
             //check for user key movement
+
+        //while (Lives > 0) //skal være individuel funktion
+            //{
+            /*check for user key movement
+             *save the move
+             *check for obstacles within circle
+             *infect them
+             *check if reached goal
+             *if yes then cut to endscreen
+             *update the player's position (draw them in their new position)
+             *In that order more or less
+            */
+            //printf("Enter movement (WASD):");
+
             scanf("%c", &movement_input); //input is scanned and is saved in input, space eliminates possible whitespace
             move_player(&current_player, movement_input);//move_player funktion,input and current player send with
 
@@ -75,6 +103,11 @@ int main (void) }
 
             // here we changing the color of ones we infected
             infected_count = count_infected(enemies);
+
+            // Calculate remaining lives
+            lives = count_lives(infected_count);
+
+            printf("Lives remaining: %d\n", lives);
 
             //and here we compare player position, finish position and the number of infected
             int outcome = the_result(infected_count, current_player);
