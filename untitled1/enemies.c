@@ -9,17 +9,24 @@
 #include "colors.h"
 #include "Player.h"
 #include <windows.h>
+#include "arena.h"
 //enemy creation(the array of enemies?)
 //enemies place on the arena
 void create_enemy(Enemy enemies[]) {
     // i am doing the for loop for making random numbers for enemies position
     // i also gonna use srand for getting different numbers every time(in main)
     for (int i = 0; i < number_of_enemies; i++) {
-        int min = 1;
-        int max = 20;
+        //different max and min values depending on if row or column.
+        //makes sure the enemeies doesnt spawn outside of the arena
+        int min_row = 1;
+        int max_row = y_arena - 2;
+        int min_col = 1;
+        int max_col = x_arena - 2;
+
+
         enemies[i].enemy_name = '*';
-        enemies[i].column_x = rand() % (max - min + 1) + min;
-        enemies[i].row_y = rand() % (max - min + 1) + min;
+        enemies[i].column_x = rand() % (max_col - min_col + 1) + min_col;
+        enemies[i].row_y = rand() % (max_row - min_row + 1) + min_row;
         enemies[i].infected = false;
         enemies[i].transmission_radius = 3; // enemies skal kunne smitte hinanden
         //should they have different transmission radius or should we randomize it?

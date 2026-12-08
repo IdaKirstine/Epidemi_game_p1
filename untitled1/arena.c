@@ -138,16 +138,16 @@ void generate_arena(char arena[y_arena][x_arena], Player current_player, Enemy e
 
 //prints arena, iterates through each index in 2D array
 void print_arena(char arena[y_arena][x_arena]) {
-    printf("\e[?25l");
+    printf("\e[?25l"); // hide cursor
 
     for (int i = 0; i < y_arena; i++) {
         for (int j = 0; j < x_arena; j++) {
             if (arena[i][j] == '*') {
 
-                printf(GREEN"%c"RESET, arena[i][j]);
+                printf(GREEN" %c"RESET, arena[i][j]);
             }
             else if (arena[i][j] == 'P') {
-                printf(RED"%c"RESET, arena[i][j]);
+                printf(RED" %c"RESET, arena[i][j]);
             }
             else {
                 printf(" %c", arena[i][j]);
