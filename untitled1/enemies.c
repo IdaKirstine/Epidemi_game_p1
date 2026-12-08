@@ -22,6 +22,8 @@ void create_enemy(Enemy enemies[]) {
         enemies[i].row_y = rand() % (max - min + 1) + min;
         enemies[i].infected = false;
         //should they have different transmission radius or should we randomize it?
+
+        //make sure they dont generate on the goal or the player starting position
     }
 }
 
