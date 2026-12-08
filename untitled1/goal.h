@@ -15,6 +15,7 @@ typedef struct {
 } Finish;
 
 Finish the_coordinates(void);
+int reached_goal(Player current_player, Finish finish_position);
 
 int the_result(int infected_count, Player current_player);
 
