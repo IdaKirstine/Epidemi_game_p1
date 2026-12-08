@@ -16,6 +16,8 @@ typedef struct {
 
 Finish the_coordinates(void);
 
+int count_lives(int infected_count);
+
 int the_result(int infected_count, Player current_player);
 
 #endif //UNTITLED_GOAL_H
