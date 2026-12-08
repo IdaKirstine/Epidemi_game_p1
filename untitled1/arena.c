@@ -69,12 +69,7 @@ int introduction() {
     }
 }
 
-//I want this function to clear the terminal, so it looks nice. Help
-//find universal method
-/*rettes til det virker
-void clear_screen() {
-    printf("\033[1;1H\033[2J");
-}*/
+
 
 // Introduces the game, how to move and what the goal is.
 //Should we talk about how handwashing affects the transmissionradius - I think it makes more sense to put it at then end.
