@@ -19,6 +19,7 @@ int main (void) {
 
     Player current_player = create_player(); //opretter spiller element
     int infected_count = 0; //tæller -> smides ind sammen med liv funktion
+    int lives = 3;
     char movement_input; //user input
     Enemies enemies[5];
     create_enemies(enemies);
@@ -43,7 +44,7 @@ int main (void) {
         //testing game loop the one with movement
         // this could be made an individual function. What do we think? 
         // it would be smart, and keep main more clean
-        while (infected_count <3) //skal være individuel funktion
+        while (Lives > 0) //skal være individuel funktion
             {
             /*check for user key movement
              *save the move
@@ -63,6 +64,11 @@ int main (void) {
 
             // here we changing the color of ones we infected
             infected_count = count_infected(enemies);
+
+            // Calculate remaining lives
+            lives = count_lives(infected_count);
+
+            printf("Lives remaining: %d\n", lives);
 
             //and here we compare player position, finish position and the number of infected
             int outcome = the_result(infected_count, current_player);
