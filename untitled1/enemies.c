@@ -41,6 +41,9 @@ void infection_status(Player current_player, Enemies enemies[]) {
 //change the enemy color
 //green = healthy
 //red = infected
+
+// this needs to be changes to count how many we have infected -> using the function ovenover and the transmission circle
+// we also need a seperate function or maybe in this to change the color over time or iterations -> rettes
 int count_infected(Enemies enemies[]) {
     int infected_count = 0;
     for (int i = 0; i < 5; i++) {
