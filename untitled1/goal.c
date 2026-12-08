@@ -20,6 +20,16 @@ Finish the_coordinates(void) {
 //has to be dependent on where the player is
 
 //splittes i 2: en til liv, og en til reached goal
+int reached_goal(Player current_player, Finish finish_position){
+// compare the player's coordinates, with the goal's coordinates
+    if (current_player.row_y == finish_position.row_y && current_player.column_x == finish_position.column_x){
+        return 1; //true, the goal has been reached by the player.
+
+    return 0;
+}
+
+
+
 int the_result(int infected_count, Player current_player) {
 
     //we have to decide finish coordinates
