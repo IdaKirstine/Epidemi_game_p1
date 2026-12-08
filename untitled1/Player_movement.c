@@ -16,7 +16,7 @@ void move_player(Player *p, char movement_input) {
     int column_x_change = 0; //player position change x coordinate
 
     //2. the following switch takes input in char, and returns changes in either row_y_change or columns_x_change
-    switch (movement_input) {
+    switch (movement_input) { // mangler et default statement
         case 'w': //up
             row_y_change = -1;
             break;
