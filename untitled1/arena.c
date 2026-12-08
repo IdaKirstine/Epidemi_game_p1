@@ -10,14 +10,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
+#include <conio.h>
 
 
-void initialize_arena(char arena[x_arena][y_arena]){
+void initialize_arena(char arena[y_arena][x_arena]){
     //assignment of the indexes with border!!!
-    for (int i = 0; i < x_arena; i++) { //rows
-        for (int j = 0; j < y_arena; j++) { //colums
+    for (int i = 0; i < y_arena; i++) { //rows
+        for (int j = 0; j < x_arena; j++) { //colums
             //if-statements to create the border defined with '#'
-            if (i == 0 || i == x_arena - 1 || j == 0 || j == y_arena -1){
+            if (i == 0 || i == y_arena - 1 || j == 0 || j == x_arena -1){
                 arena[i][j] = '#';
             }
             else {
@@ -49,7 +50,7 @@ char arena[x_arena][y_arena] = {
 int introduction() {
     /* Instead of printing spaces we can define the sice of the terminal,
     that way we can make it print it exactly in the middle */
-    char ready; //manipulate to lower,case letters, islower, include how to play game
+    char ready; 
 
     while (1) {
         printf("BOLD-------------------------------------------------------------\nRESET");
@@ -70,10 +71,10 @@ int introduction() {
 
 //I want this function to clear the terminal, so it looks nice. Help
 //find universal method
-//rettes til det virker
+/*rettes til det virker
 void clear_screen() {
     printf("\033[1;1H\033[2J");
-}
+}*/
 
 // Introduces the game, how to move and what the goal is.
 //Should we talk about how handwashing affects the transmissionradius - I think it makes more sense to put it at then end.
@@ -116,12 +117,14 @@ int wash_hands() {
 }
 
 //iterates through each element in the 2D array and prints
-void print_arena(char arena[x_arena][y_arena], Player current_player, Enemy enemies[]) {
-    char temp_arena[x_arena][y_arena];
+void generate_arena(char arena[y_arena][x_arena], Player current_player, Enemy enemies[]) {
+
+    //temporary arena
+    char temp_arena[y_arena][x_arena];
 
     //copy arena into temp_arena
-    for (int i = 0; i < 10; i++) { //rows
-        for (int j = 0; j < 20; j++) { //colums
+    for (int i = 0; i < y_arena; i++) { //rows
+        for (int j = 0; j < x_arena; j++) { //colums
             temp_arena[i][j] = arena[i][j];
         }
     }
@@ -135,30 +138,23 @@ void print_arena(char arena[x_arena][y_arena], Player current_player, Enemy enem
         }
 
     //for generation of goal
-    Finish goal = the_coordinates();
-    temp_arena[goal.row_y][goal.column_x] = goal.finish;
+    Goal goal = goal_coordinates();
+    temp_arena[goal.row_y][goal.column_x] = goal.goal_symbol;
 
-    clear_screen();
+    //clear screen with library conio.h
+    clrscr();
+
+    print_arena(temp_arena);
+    
 }
 
-    
+//LAV FUNKTION DER OPDATERE ARENA   
 
-//måske farveskift herunder?
-//idk der mangler i hvertfald ting her
-
-
-
-/*
-//prints arena, 3 int, first x, then y, k=stacking
-void print_arena(void) {
-    int i, j, k = 0;
-    for (i = 0; i < x_arena; i++) {
-        for (j = 0; j < y_arena; j++) {
+//prints arena, iterates through each index in 2D array
+void print_arena(char arena[y_arena][x_arena]) {
+    for (i = 0; i < y_arena; i++) {
+        for (j = 0; j < x_arena; j++) {
             printf(" %c", arena[i][j]);
-            k++;
-            if (k % 20 == 0) {
-                printf("\n");
-            }
-        }
+        } printf("\n");
     }
-}*/
+}
