@@ -3,6 +3,9 @@
 //
 #include "colors.h"
 #include "arena.h"
+#include "enemies.h"
+#include "goal.h"
+#include "player.h"
 
 #include <stdio.h>
 #include <stdlib.h>
