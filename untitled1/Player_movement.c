@@ -16,7 +16,7 @@ void move_player(Player *p, char movement_input) {
     int column_x_change = 0; //player position change x coordinate
 
     //2. the following switch takes input in char, and returns changes in either row_y_change or columns_x_change
-    switch (movement_input) { // mangler et default statement
+    switch (movement_input) { 
         case 'w': //up
             row_y_change = -1;
             break;
@@ -29,6 +29,8 @@ void move_player(Player *p, char movement_input) {
         case 'd': //right
             column_x_change = +1;
             break;
+        default 
+            break;
     } //returns changes
 
 
@@ -37,10 +39,13 @@ void move_player(Player *p, char movement_input) {
     int new_column = p->column_x + column_x_change; //calculates new column position for player, stores in new_column
 
     //4. control player position is inside arena
-
+    if(new_row == 0 || new_row == y_arena - 1 || new_column == 0 || new_column == x_arena -1){
+        p->row_y = p->row_y;
+        p->column_x = p->column_x;
+    }else {
     //5. if control is good, then update player position
-
     //updates player p struct
-    p->row_y = new_row; //saves the new y-coordinate in player row_y
-    p->column_x = new_column; //saves the new x-coordinate in player column_x
+        p->row_y = new_row; //saves the new y-coordinate in player row_y
+        p->column_x = new_column; //saves the new x-coordinate in player column_x
+    }
 }
