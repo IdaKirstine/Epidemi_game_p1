@@ -127,7 +127,7 @@ void print_arena(char arena[x_arena][y_arena], Player current_player, Enemy enem
     }
 
 //insert player into player's position
-    temp_arena[current_player.row_y][current_player.column.x] = 'REDP';
+    temp_arena[current_player.row_y][current_player.column.x] = 'P';
 
     //insert enemies
     for (int i = 0; i < number_of_enemies; i++){
