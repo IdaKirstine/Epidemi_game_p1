@@ -22,5 +22,5 @@ int game_instructions();
 int wash_hands();
 void initialize_arena(char arena[y_arena][x_arena]);
 void generate_arena(char arena[y_arena][x_arena], Player current_player, Enemy enemies[], Goal goal);
-void print_arena(char arena[y_arena][x_arena]);
+void print_arena(char arena[y_arena][x_arena], PLayer current_player);
 #endif //UNTITLED_ARENA_H
