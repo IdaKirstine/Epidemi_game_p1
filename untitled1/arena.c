@@ -137,8 +137,17 @@ void generate_arena(char arena[y_arena][x_arena], Player current_player, Enemy e
 //LAV FUNKTION DER OPDATERE ARENA   
 
 //prints arena, iterates through each index in 2D array
-void print_arena(char arena[y_arena][x_arena]) {
+void print_arena(char arena[y_arena][x_arena], PLayer current_player) {
     printf("\e[?25l"); // hide cursor
+    
+    //calculate distance from player for transmission circle
+            int row_distance = i - current_player.row_y;
+            int column_distance = j - current_player.column_x;
+
+            //check if position inside range (Pythagoras) returnere (1) F (0) for T or F
+            int inside_range = row_distance * row_distance + column_distance * column_distance <=
+                transmission_radius_adjustment() * transmission_radius_adjustment();
+
 
     for (int i = 0; i < y_arena; i++) {
         for (int j = 0; j < x_arena; j++) {
@@ -149,6 +158,9 @@ void print_arena(char arena[y_arena][x_arena]) {
             else if (arena[i][j] == 'P') {
                 printf(RED" %c"RESET, arena[i][j]);
             }
+            else if (inside_range && arena[i][j] == ' ') { // if inside_range: T, and coordinates is empty space, then print transmission circle
+                printf(" -");
+            }  
             else {
                 printf(" %c", arena[i][j]);
             }
