@@ -23,15 +23,39 @@ void create_enemy(Enemy enemies[]) {
         int min_col = 1;
         int max_col = x_arena - 2;
 
-
         enemies[i].enemy_name = '*';
-        enemies[i].column_x = rand() % (max_col - min_col + 1) + min_col;
-        enemies[i].row_y = rand() % (max_row - min_row + 1) + min_row;
         enemies[i].infected = false;
         enemies[i].transmission_radius = 3; // enemies skal kunne smitte hinanden
         //should they have different transmission radius or should we randomize it?
 
-        //make sure they dont generate on the goal or the player starting position
+        //Generate enemies at a random position
+        int valid_spawnpoint = 0;
+
+        while (!valid_spawnpoint) {
+
+            valid_spawnpoint = 1;
+
+            enemies[i].column_x = rand() % (max_col - min_col + 1) + min_col;
+            enemies[i].row_y = rand() % (max_row - min_row + 1) + min_row;
+
+            //makes sure enemies don't generate on eachother
+            for (int j = 0; j < i; j++) {
+                if (enemies[i].column_x == enemies[j].column_x && enemies[i].row_y == enemies[j].row_y) {
+                    valid_spawnpoint = 0;
+                    break;
+                }
+            }
+            //makes sure enemies don't spawn on player
+            if (enemies[i].column_x == 1 && enemies[i].row_y == 1) {
+                valid_spawnpoint = 0;
+                break;
+            }
+            //Makes sure enemies don't spawn on goal
+            if (enemies[i].column_x == 13 && enemies[i].row_y == 8) {
+                valid_spawnpoint = 0;
+                break;
+            }
+        }
     }
 }
 
