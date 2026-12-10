@@ -21,7 +21,7 @@ int reached_goal(Player current_player, Goal goal_position);
 //int the_result(int infected_count, Player current_player);
 
 int count_lives(int infected_count);
-
+void display_lives(int lives);
 int the_result(int infected_count, Player current_player);
 
 
