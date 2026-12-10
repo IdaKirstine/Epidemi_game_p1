@@ -98,7 +98,7 @@ int main (void) {
             // Calculate remaining lives
             //lives = count_lives(infected_count);
 
-            //printf("Lives remaining: %d\n", lives);
+            //display_lives(lives);
 
             print_arena(arena);
 
