@@ -27,19 +27,19 @@ int count_lives(int infected_count) {
     return lives;
 }
 
-// Display remaining lives in the upper-right corner
-//void display_lives(int lives) {
+//Display remaining lives in the upper-right corner
+void display_lives(int lives) {
 
-    // Move cursor to row ?, column ?
-   // printf("\033[?;?H");
+    // Move cursor to row 1, column 17
+    printf("\033[1;17H");
 
-    //printf("Lives: ");
+    printf("Lives: ");
 
-    //for (int i = 0; i < lives; i++) {
-//printf(RED " \xE2\x99\xA5" RESET);
-   // }
+    for (int i = 0; i < lives; i++) {
+printf(RED " \xE2\x99\xA5" RESET);
+    }
 
-//}
+}
 
 //has to be dependent on where the player is
 
