@@ -100,7 +100,7 @@ int main (void) {
 
             //display_lives(lives);
 
-            print_arena(arena);
+            print_arena(arena, current_player);
 
             //and here we compare player position, finish position and the number of infected
             //int outcome = the_result(infected_count, current_player);
