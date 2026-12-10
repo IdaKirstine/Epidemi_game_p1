@@ -36,7 +36,7 @@ int count_lives(int infected_count) {
     //printf("Lives: ");
 
     //for (int i = 0; i < lives; i++) {
-//printf(RED "/U+2764/" RESET);
+//printf(RED " \xE2\x99\xA5" RESET);
    // }
 
 //}
