@@ -23,7 +23,7 @@ Player create_player(void) {
 int transmission_radius_adjustment() {
     int radius = 3; // default radius
 
-    if (tolower(washed_hands) == 'y') {
+    if (tolower(WASHED_HANDS) == 'y') {
         radius = 1; // shirnk radius
         return radius;
     }

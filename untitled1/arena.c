@@ -12,7 +12,7 @@
 #include <ctype.h>
 #include <conio.h>
 
-char washed_hands;
+char WASHED_HANDS;
 
 void initialize_arena(char arena[y_arena][x_arena]){
     //assignment of the indexes with border!!!
@@ -45,9 +45,6 @@ char arena[x_arena][y_arena] = {
 */
 
 
-
-
-
 int introduction() {
     /* Instead of printing spaces we can define the sice of the terminal,
     that way we can make it print it exactly in the middle */
@@ -55,9 +52,10 @@ int introduction() {
 
     while (1) {
         printf(BOLD"-------------------------------------------------------------\n"RESET);
-        printf(BOLD"                        Game Name"RESET);
-        printf(
-            "        Play game? Press GREENyRESET for GREENyes!RESET, Press REDnRESET for REDno :(\n"RESET);
+        printf(BOLD"                        Bacteria Bandits\n\n"RESET);
+        printf("                            Play game?\n\n");
+        printf("Press \033[32my \033[mfor \033[32myes!\n"
+               "\033[mPress \033[31mn \033[mfor \033[31mno \033[m:(\n");
         printf(BOLD"-------------------------------------------------------------\n"RESET);
         scanf(" %c", &ready);
 
@@ -69,7 +67,6 @@ int introduction() {
         }
     }
 }
-
 
 
 // Introduces the game, how to move and what the goal is.
@@ -100,9 +97,9 @@ int wash_hands() {
 
         // loop to check the input, and handle invalid input, and give the user as many times to answer either 'y' or 'n'
         while (1) {
-            scanf(" %c", &washed_hands);
+            scanf(" %c", &WASHED_HANDS);
 
-            switch (tolower(washed_hands)) {
+            switch (tolower(WASHED_HANDS)) {
                 case 'y': return  1;
                 case 'n': return 0;
                 default: printf("Invalid input! Choose either 'y' or 'n'\n");;
@@ -126,35 +123,53 @@ void generate_arena(char arena[y_arena][x_arena], Player current_player, Enemy e
         }
 
     //for generation of goal
-
     arena[goal.row_y][goal.column_x] = goal.goal_symbol;
 
-    //clear screen with library conio.h
+
     system("cls");
 
 }
 
-//LAV FUNKTION DER OPDATERE ARENA   
 
-//prints arena, iterates through each index in 2D array
-void print_arena(char arena[y_arena][x_arena], PLayer current_player) {
+//prints arena, iterates through each index in 2D array and prints it
+void print_arena(char arena[y_arena][x_arena], Player current_player, Enemy enemies[]) {
     printf("\e[?25l"); // hide cursor
-    
-    //calculate distance from player for transmission circle
-            int row_distance = i - current_player.row_y;
-            int column_distance = j - current_player.column_x;
-
-            //check if position inside range (Pythagoras) returnere (1) F (0) for T or F
-            int inside_range = row_distance * row_distance + column_distance * column_distance <=
-                transmission_radius_adjustment() * transmission_radius_adjustment();
-
 
     for (int i = 0; i < y_arena; i++) {
         for (int j = 0; j < x_arena; j++) {
+
+            //find radius of transmission cricle
+            int radius_tran_cirle = transmission_radius_adjustment();
+
+            //calculate distance from player to (i,j) coordinates (for transmission circle)
+            int row_distance = i - current_player.row_y;
+            int column_distance = j - current_player.column_x;
+
+            //check if position inside range (Pythagoras) a^2 +b^2 = c^2- returnere (1)T or (0)F
+            int inside_range = row_distance * row_distance + column_distance * column_distance <=
+                radius_tran_cirle * radius_tran_cirle;
+
+            //tjek if element in position (i,j) is an enemy
             if (arena[i][j] == '*') {
 
-                printf(GREEN" %c"RESET, arena[i][j]);
-            }
+                //initializr the infection status as false.
+                int infected = false;
+                for (int e = 0; e < number_of_enemies; e++) {
+                    //Loop through each enemy and tjeck if their coordinates and (i,j) match
+                    if (enemies[e].row_y == i && enemies[e].column_x == j) {
+                        //if true retrieve enemy infection status.
+                        //this makes sure that the enemy can only be infected once.
+                        infected = enemies[e].infected;
+                        break; //stop searching when matched enemy is found.
+                    }
+                }
+                if (infected) { //if infected is true, then print the enemy symbol in red, if not then green.
+                    printf(RED" %c" RESET, arena[i][j]);
+                }
+                else{
+                    printf(GREEN" %c"RESET, arena[i][j]);
+                }
+            } //if the element in position (i,j) is P; then print the red player symbol
             else if (arena[i][j] == 'P') {
                 printf(RED" %c"RESET, arena[i][j]);
             }
@@ -163,7 +178,8 @@ void print_arena(char arena[y_arena][x_arena], PLayer current_player) {
             }  
             else {
                 printf(" %c", arena[i][j]);
-            }
+            }//makes the rows and columns
         } printf("\n");
     }
+
 }

@@ -19,7 +19,7 @@ Player create_player(void);
 
 void move_player(Player *p, char movement_input);
 
-// Function prototypes (moved out of main, but has to be moved into a .h)
+
 int transmission_radius_adjustment();
 
 

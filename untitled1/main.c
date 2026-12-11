@@ -13,114 +13,95 @@
 #include "arena.h"
 #include <ctype.h>
 #include <windows.h>
-
-
+//function prototype
+int run_game(char arena[y_arena][x_arena], Player current_player, Enemy enemies[], Goal goal_position);
 
 int main (void) {
     
-    srand(time(NULL)); //sørger for random er random
+    srand(time(NULL)); //makes sure that random truely is random
+    SetConsoleOutputCP(CP_UTF8); // for unicode transformation
 
-
-
-        // big loop with restart
-    //basically the loop condition is that if the player wants to restart
-    // some end screen function returning int and returning false (0)
-    //the loop should run
-    while (1) {
     //initialization of game elements
-        
-        Player current_player = create_player(); //define player element
-        int infected_count = 0; //tæller -> smides ind sammen med liv funktion
-        char movement_input; //user input
-        Enemy enemies[number_of_enemies];
+    Player current_player = create_player(); //define player element
+    Enemy enemies[number_of_enemies];
+
+    create_enemy(enemies);
+    Goal goal_position = goal_coordinates();
+    char arena[y_arena][x_arena];
+    initialize_arena(arena);
+
+    //print introduction
+    introduction();
+    game_instructions();
+
+    //ask if want to wash hands
+    wash_hands ();
+
+    int game = run_game(arena, current_player, enemies, goal_position);
+
+    // big loop with restart
+    //basically the loop condition is that if the player wants to restart
+
+    while (EndScreen(game) == 1) {
+        current_player = create_player(); //define player element
+        INFECTED_COUNT= 0;
         create_enemy(enemies);
-        Goal goal_position = goal_coordinates();
-
-
-        
-        //print introduction
-        introduction();
-        game_instructions();
-        
-        //ask if want to wash hands
-         wash_hands ();
-        
-        // generate board
-        char arena[y_arena][x_arena];
+        goal_position = goal_coordinates();
         initialize_arena(arena);
 
-       
-        //testing game loop the one with movement
-        // this could be made an individual function. What do we think? 
-        // it would be smart, and keep main more clean
-
-        while (infected_count < 3) //skal være individuel funktion
-        {
-
-            //check for user key movement
-
-        //while (Lives > 0) //skal være individuel funktion
-            //{
-            /*check for user key movement
-             *save the move
-             *check for obstacles within circle
-             *infect them
-             *check if reached goal
-             *if yes then cut to endscreen
-             *update the player's position (draw them in their new position)
-             *In that order more or less
-            */
-            //printf("Enter movement (WASD):");
-                if (kbhit()) {
-                    move_player(&current_player, getch());
-
-                }
-           // scanf("%c", &movement_input); //input is scanned and is saved in input, space eliminates possible whitespace
-           // move_player(&current_player, movement_input);//move_player funktion,input and current player send with
-
-            //check for obstacles within circle
-            // here we check how many enemies we infected if they are within our transmission circle
-            infection_status(current_player, enemies);
-            
-             //infect them
-            //
-             //check if reached goal. skal have goal positions
-            int won = reached_goal(current_player, goal_position);
-             //if yes then cut to endscreen
-             //update the player's position (draw them in their new position)
-             //In that order more or less
-
-            // here we changing the color of ones we infected
-            infected_count = count_infected(enemies);
-
-            generate_arena(arena, current_player, enemies, goal_position);
-
-            // Calculate remaining lives
-            //lives = count_lives(infected_count);
-
-            //display_lives(lives);
-
-            print_arena(arena, current_player);
-
-            //and here we compare player position, finish position and the number of infected
-            //int outcome = the_result(infected_count, current_player);
-            //printf(" %d, %d\n", movement_input);
-
-
-            //ændres til splittede version
-            //if (outcome == 1||outcome == 2) {
-                //choice = EndScreen(outcome);
-                //break;
-            //}
-
-            Sleep(500); // The loop waits 300 ms before looping again. Part of windows.h library
-
-        }
+        wash_hands();
+        game = run_game(arena, current_player, enemies, goal_position);
     }
-        return 0;
 
+    return 0;
 }
 
+//main game loop of the game
+int run_game(char arena[y_arena][x_arena], Player current_player, Enemy enemies[], Goal goal_position) {
+    while (1) {
+
+        //checks for pressed key, and what key is pressed, and translates it into a player movement
+        if (kbhit()) { //checks for key hit
+            move_player(&current_player, getch()); // gets the exact key
+        }
+
+        //checks if the enemy is whithin trans_circle, and changes infection status (and counts them)
+        infection_status(current_player, enemies);
+
+        //generate random arena
+        generate_arena(arena, current_player, enemies, goal_position);
+
+        //not needed when infection_status also counts infected enemies.
+        //INFECTED_COUNT = count_infected(enemies);
+
+
+        // Calculate remaining lives
+        int lives = count_lives(INFECTED_COUNT);
+
+        //check if reached goal. if yes then print end screen (WIN)
+        if (reached_goal(current_player, goal_position) == 1) {
+            //EndScreen(1); // does not need to be here because the correct endscreen will be shown in the while loop above
+            return 1;
+            break;
+        }
+
+        // if all lives are lost, show endscreen 2 (lose scenario)
+        if (lives == 0) {
+            //EndScreen(2);
+            return 2;
+            break; //break loop
+        }
+
+        // print remaining lives
+        display_lives(lives);
+
+        //print arena incl. Player position, enemies, goal, and transmission circle
+        print_arena(arena, current_player, enemies);
+
+        Sleep(800); // The loop waits x ms before looping again. Part of windows.h library
+    }
+    return 0;
+}
 
 
 

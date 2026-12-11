@@ -9,13 +9,16 @@
 #include <stdbool.h>
 #include "goal.h"
 #include "Player.h"
+#include <stdio.h>
+#include "colors.h"
 
-
+// initialize the goal "object" and set fixed coordinates and symbol
 Goal goal_coordinates(void) {
-    const Goal goal_position = {.goal_symbol = 'G', .column_x = 13, .row_y = 8};
+    const Goal goal_position = {.goal_symbol = 'G', .column_x = 25, .row_y = 17};
     return goal_position;
 }
 //set the points (lose), (won), (continue)
+
 // Count how many lives the player has left
 int count_lives(int infected_count) {
     int lives = 3 - infected_count;
@@ -23,7 +26,6 @@ int count_lives(int infected_count) {
     if (lives < 0) {
         lives = 0;
     }
-
     return lives;
 }
 
@@ -31,13 +33,14 @@ int count_lives(int infected_count) {
 void display_lives(int lives) {
 
     // Move cursor to row 1, column 17
-    printf("\033[1;17H");
+    printf("\033[1;46H");
 
     printf("Lives: ");
 
     for (int i = 0; i < lives; i++) {
-printf(RED " \xE2\x99\xA5" RESET);
+        printf(RED " \xE2\x99\xA5" RESET);
     }
+    printf("\n");
 
 }
 

@@ -10,17 +10,17 @@
 #include "goal.h"
 
 // defined rows of arena (height)
-#define x_arena 20
+#define x_arena 30
 
 // defined columns of arena (width)
-#define y_arena 10
+#define y_arena 20
 
-extern char washed_hands;
+extern char WASHED_HANDS;
 
 int introduction();
 int game_instructions();
 int wash_hands();
 void initialize_arena(char arena[y_arena][x_arena]);
 void generate_arena(char arena[y_arena][x_arena], Player current_player, Enemy enemies[], Goal goal);
-void print_arena(char arena[y_arena][x_arena], PLayer current_player);
+void print_arena(char arena[y_arena][x_arena], Player current_player, Enemy enemies[]);
 #endif //UNTITLED_ARENA_H

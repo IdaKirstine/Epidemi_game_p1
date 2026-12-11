@@ -7,7 +7,7 @@
 #include "Player.h"
 
 
-#define number_of_enemies 5
+#define number_of_enemies 11
 
 typedef struct {
     char enemy_name;
@@ -16,6 +16,8 @@ typedef struct {
     bool infected;
     int transmission_radius;
 } Enemy;
+
+extern int INFECTED_COUNT;
 
 void create_enemy(Enemy enemies[]);
 

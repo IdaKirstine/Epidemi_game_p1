@@ -6,5 +6,6 @@
 #define UNTITLED_ENDSCREEN_H
 
 int EndScreen(int outcome);
+int restart();
 
 #endif //UNTITLED_ENDSCREEN_H
