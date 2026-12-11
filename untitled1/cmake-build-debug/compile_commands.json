@@ -1,44 +1,44 @@
 [
 {
-  "directory": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/cmake-build-debug",
-  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles/arena.dir/arena.c.o -c /mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/arena.c",
-  "file": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/arena.c",
-  "output": "CMakeFiles/arena.dir/arena.c.o"
+  "directory": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\main.dir\\main.c.obj -c C:\\Users\\idaki\\CLionProjects\\Epidemi_game_p1_4\\untitled1\\main.c",
+  "file": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/main.c",
+  "output": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug/CMakeFiles/main.dir/main.c.obj"
 },
 {
-  "directory": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/cmake-build-debug",
-  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles/Player_movement.dir/Player_movement.c.o -c /mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/Player_movement.c",
-  "file": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/Player_movement.c",
-  "output": "CMakeFiles/Player_movement.dir/Player_movement.c.o"
+  "directory": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\arena.dir\\arena.c.obj -c C:\\Users\\idaki\\CLionProjects\\Epidemi_game_p1_4\\untitled1\\arena.c",
+  "file": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/arena.c",
+  "output": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug/CMakeFiles/arena.dir/arena.c.obj"
 },
 {
-  "directory": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/cmake-build-debug",
-  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles/Player_creation.dir/Player_creation.c.o -c /mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/Player_creation.c",
-  "file": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/Player_creation.c",
-  "output": "CMakeFiles/Player_creation.dir/Player_creation.c.o"
+  "directory": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\Player_movement.dir\\Player_movement.c.obj -c C:\\Users\\idaki\\CLionProjects\\Epidemi_game_p1_4\\untitled1\\Player_movement.c",
+  "file": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/Player_movement.c",
+  "output": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug/CMakeFiles/Player_movement.dir/Player_movement.c.obj"
 },
 {
-  "directory": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/cmake-build-debug",
-  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles/Endscreen.dir/Endscreen.c.o -c /mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/Endscreen.c",
-  "file": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/Endscreen.c",
-  "output": "CMakeFiles/Endscreen.dir/Endscreen.c.o"
+  "directory": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\Player_creation.dir\\Player_creation.c.obj -c C:\\Users\\idaki\\CLionProjects\\Epidemi_game_p1_4\\untitled1\\Player_creation.c",
+  "file": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/Player_creation.c",
+  "output": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug/CMakeFiles/Player_creation.dir/Player_creation.c.obj"
 },
 {
-  "directory": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/cmake-build-debug",
-  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles/goal.dir/goal.c.o -c /mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/goal.c",
-  "file": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/goal.c",
-  "output": "CMakeFiles/goal.dir/goal.c.o"
+  "directory": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\Endscreen.dir\\Endscreen.c.obj -c C:\\Users\\idaki\\CLionProjects\\Epidemi_game_p1_4\\untitled1\\Endscreen.c",
+  "file": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/Endscreen.c",
+  "output": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug/CMakeFiles/Endscreen.dir/Endscreen.c.obj"
 },
 {
-  "directory": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/cmake-build-debug",
-  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles/enemies.dir/enemies.c.o -c /mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/enemies.c",
-  "file": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/enemies.c",
-  "output": "CMakeFiles/enemies.dir/enemies.c.o"
+  "directory": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\goal.dir\\goal.c.obj -c C:\\Users\\idaki\\CLionProjects\\Epidemi_game_p1_4\\untitled1\\goal.c",
+  "file": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/goal.c",
+  "output": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug/CMakeFiles/goal.dir/goal.c.obj"
 },
 {
-  "directory": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/cmake-build-debug",
-  "command": "/usr/bin/cc   -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles/main.dir/main.c.o -c /mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/main.c",
-  "file": "/mnt/c/Users/Maedu/CLionProjects/Epidemi_game_p1_2/untitled1/main.c",
-  "output": "CMakeFiles/main.dir/main.c.o"
+  "directory": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug",
+  "command": "C:\\PROGRA~1\\JETBRA~1\\CLION2~1.1\\bin\\mingw\\bin\\gcc.exe -g -std=gnu11 -fdiagnostics-color=always -o CMakeFiles\\enemies.dir\\enemies.c.obj -c C:\\Users\\idaki\\CLionProjects\\Epidemi_game_p1_4\\untitled1\\enemies.c",
+  "file": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/enemies.c",
+  "output": "C:/Users/idaki/CLionProjects/Epidemi_game_p1_4/untitled1/cmake-build-debug/CMakeFiles/enemies.dir/enemies.c.obj"
 }
 ]
