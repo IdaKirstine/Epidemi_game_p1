@@ -1,0 +1,115 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : [],
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-b23a0b23c080df4d29ba.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.14"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "untitled1",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "Endscreen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Endscreen-Debug-ebc6560bdf27c9f4ead4.json",
+					"name" : "Endscreen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "Player_creation::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Player_creation-Debug-800fd69b90d605339571.json",
+					"name" : "Player_creation",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "Player_movement::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Player_movement-Debug-baa783c6c8d7b22fe574.json",
+					"name" : "Player_movement",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "arena::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-arena-Debug-c879498d7c33083c01f4.json",
+					"name" : "arena",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "enemies::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-enemies-Debug-7d147f9801eb4e9e451b.json",
+					"name" : "enemies",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "goal::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-goal-Debug-1301ad16f8101987a657.json",
+					"name" : "goal",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "main::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-main-Debug-379c4f24d6a618124fa3.json",
+					"name" : "main",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/Users/olgakramarcuk/CLionProjects/Epidemi_game_p1_2/untitled1/cmake-build-debug",
+		"source" : "/Users/olgakramarcuk/CLionProjects/Epidemi_game_p1_2/untitled1"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 11
+	}
+}

@@ -23,6 +23,8 @@ void create_enemy(Enemy enemies[]);
 
 void infection_status(Player current_player, Enemy enemies[]);
 
+void infection_status_enemy( Enemy enemies[]);
+
 
 int count_infected(Enemy enemies[]);
 #endif //UNTITLED_ENEMIES_H

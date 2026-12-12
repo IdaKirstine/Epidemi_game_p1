@@ -25,14 +25,13 @@ void create_enemy(Enemy enemies[]) {
 
         enemies[i].enemy_name = '*';
         enemies[i].infected = false;
-        enemies[i].transmission_radius = 3; // enemies skal kunne smitte hinanden
+        enemies[i].transmission_radius = 2; // enemies skal kunne smitte hinanden
         //should they have different transmission radius or should we randomize it?
 
         //Generate enemies at a random position
         int valid_spawnpoint = 0;
 
         while (!valid_spawnpoint) {
-
             valid_spawnpoint = 1;
 
             enemies[i].column_x = rand() % (max_col - min_col + 1) + min_col;
@@ -55,6 +54,11 @@ void create_enemy(Enemy enemies[]) {
                 valid_spawnpoint = 0;
                 break;
             }
+            if (enemies[i].column_x - enemies[i].column_x &&
+                enemies[i].row_y - enemies[i].row_y <
+                enemies[i].transmission_radius ) {
+                enemies[i].infected = true;
+                }
         }
     }
 }
@@ -64,7 +68,6 @@ int INFECTED_COUNT = 0;
 //here has to be player position instead of checking each point
 
 void infection_status(Player current_player, Enemy enemies[]) {
-
     //radius of transmission cricle
     int radius = transmission_radius_adjustment();
 
@@ -84,7 +87,35 @@ void infection_status(Player current_player, Enemy enemies[]) {
             INFECTED_COUNT++; //increment counter for infected enemies.
         }
     }
+}
 
+void infection_status_enemy( Enemy enemies[]) {
+    int radius = transmission_radius_adjustment();
+    //loop through the enemies
+    for (int i = 0; i < number_of_enemies; i++) {
+        //we have to check only infected enemies
+        if (!enemies[i].infected) {
+            continue;
+        }
+        for (int j = 0; j < number_of_enemies; j++) {
+            //we dont need to compare the enemy with itself
+            if (i==j || enemies[i].infected) {
+                continue;
+            }
+            //calculate the distance between the enemies
+            int row_distance = enemies[i].row_y - enemies[j].row_y;
+            int column_distance = enemies[i].column_x - enemies[j].column_x;
+            //check if enemy is within the transmission radius
+            int inside_range = row_distance * row_distance + column_distance * column_distance <=
+                radius*radius;
+            //check if the enemy is inside the range and not infected yet
+            if (inside_range && !enemies[i].infected) {
+                enemies[i].infected = true;
+                INFECTED_COUNT++;
+            }
+        }
+    }
+}
     //for (int i = 0; i < number_of_enemies; i++) {
         //d = sqrt(pow(current_player.column_x - enemies[i].column_x, 2) +
                  //pow(current_player.row_y - enemies[i].row_y, 2));
@@ -97,7 +128,7 @@ void infection_status(Player current_player, Enemy enemies[]) {
 
     //}
 
-}
+
 //change the enemy color
 //green = susceptible
 //red = infected

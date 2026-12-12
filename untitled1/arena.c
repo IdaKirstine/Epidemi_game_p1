@@ -1,7 +1,7 @@
 //
 // Created by Frede on 30-11-2026.
 //
-#include "colors.h"
+ #include "colors.h"
 #include "arena.h"
 #include "enemies.h"
 #include "goal.h"
@@ -164,7 +164,7 @@ void print_arena(char arena[y_arena][x_arena], Player current_player, Enemy enem
                     }
                 }
                 if (infected) { //if infected is true, then print the enemy symbol in red, if not then green.
-                    printf(RED" %c" RESET, arena[i][j]);
+                    printf(RED" %c" RESET, arena[i][j]); 
                 }
                 else{
                     printf(GREEN" %c"RESET, arena[i][j]);

@@ -67,6 +67,7 @@ int run_game(char arena[y_arena][x_arena], Player current_player, Enemy enemies[
 
         //checks if the enemy is whithin trans_circle, and changes infection status (and counts them)
         infection_status(current_player, enemies);
+        infection_status_enemy(enemies);
 
         //generate random arena
         generate_arena(arena, current_player, enemies, goal_position);
