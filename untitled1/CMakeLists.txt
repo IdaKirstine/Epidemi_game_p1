@@ -6,21 +6,21 @@ set(CMAKE_C_STANDARD 11)
 add_executable(main main.c)
         
 
-add_library(arena arena.c)
-add_library(Player_movement Player_movement.c)
-add_library(Player_creation Player_creation.c)
-add_library(Endscreen Endscreen.c)
+add_library(game_board Game_board.c)
+add_library(player_movement Player_movement.c)
+add_library(player_creation Player_creation.c)
+add_library(end_screen End_Screen.c)
 add_library(goal goal.c)
-add_library(enemies enemies.c)
+add_library(obstacle Obstacle.c)
 
 target_link_libraries(main PRIVATE
 
-        arena
-        Player_movement
-        Player_creation
-        Endscreen
+        game_board
+        player_movement
+        player_creation
+        end_screen
         goal
-        enemies
+        obstacle
 
 )
 

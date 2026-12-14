@@ -1,6 +1,6 @@
 #include "Player.h"
 #include <stdio.h>
-#include "arena.h"
+#include "Game_board.h"
 #include <ctype.h>
 //we include player_creations
 

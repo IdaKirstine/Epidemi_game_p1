@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#include "arena.h"
+#include "Game_board.h"
 #include "Player.h"
 #include <ctype.h>
 
@@ -19,7 +19,7 @@ Player create_player(void) {
     return current_player;
 }
 
-// adjusts the transmission radius depending on whether the user washed their hands or not (Olha, you can use this in the distance calculator)
+// adjusts the transmission radius depending on whether the user washed their hands or not
 int transmission_radius_adjustment() {
     int radius = 3; // default radius
 

@@ -9,13 +9,13 @@
 
 #include <stdbool.h>
 #include <stdio.h>
-#include "goal.h"
+#include "Goal.h"
 #include "Player.h"
-#include "colors.h"
+#include "Colors.h"
 
-
-Goal goal_coordinates(void) {
-    const Goal goal_position = {.goal_symbol = 'G', .column_x = 13, .row_y = 8};
+// create goal object
+Goal goal_coordinates() {
+    const Goal goal_position = {.goal_symbol = 'G', .column_x = 27, .row_y = 17};
     return goal_position;
 }
 //set the points (lose), (won), (continue)
@@ -33,20 +33,20 @@ int count_lives(int infected_count) {
 //Display remaining lives in the upper-right corner
 void display_lives(int lives) {
 
-    // Move cursor to row 1, column 17
-    printf("\033[1;17H");
+    // Move cursor to row 1, column 46
+    printf("\033[1;46H");
 
     printf("Lives: ");
 
     for (int i = 0; i < lives; i++) {
-printf(RED " \xE2\x99\xA5" RESET);
-    }
+        printf(RED " \xE2\x99\xA5"RESET);
+    }printf("\n");
 
 }
 
-//has to be dependent on where the player is
 
-//splittes i 2: en til liv, og en til reached goal
+
+
 int reached_goal(Player current_player, Goal goal_position){
 // compare the player's coordinates, with the goal's coordinates
     if (current_player.row_y == goal_position.row_y && current_player.column_x == goal_position.column_x) {
