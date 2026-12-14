@@ -27,7 +27,7 @@ void create_obstacle(Obstacle obstacles[]) {
         obstacles[i].obstacle_name = '*';
         obstacles[i].infected = false;
         obstacles[i].recovered = false;
-        obstacles[i].transmission_radius = 4; // obstacle have the ability to infect each other
+        obstacles[i].transmission_radius = 3; // obstacle have the ability to infect each other
         obstacles[i].infection_timestamp = 0; //setting timestamps to zero
         obstacles[i].exposure_timestamp = 0;
 
@@ -101,46 +101,50 @@ void infection_status(Player current_player, Obstacle obstacles[]) {
 //function for obstacles to infect obstacles
 void infection_status_obstacle( Obstacle obstacles[]) {
 
+    int radius = obstacles[1].transmission_radius;
+
     DWORD current_time = GetTickCount(); //get a new timestamp from the computer start til current time.
     DWORD time_delay = 2000; //create a variable for ms delay
 
     //loop through the obstacles
     for (int i = 0; i < number_of_obstacles; i++) {
         //we have to check only infected obstacles
-        if (obstacles[i].infected) {
+        if (obstacles[i].infected && !obstacles[i].recovered) {
             // loop through all obstacles again
             for (int j = 0; j < number_of_obstacles; j++) {
+
+                //skipping its self, already infected and recovered obstacles
+                if (i == j || obstacles[j].infected || obstacles[j].recovered) {
+                    continue;
+                }
 
                 //calculate the distance between the obstacles
                 int row_distance = obstacles[i].row_y - obstacles[j].row_y;
                 int column_distance = obstacles[i].column_x - obstacles[j].column_x;
 
                 //check if obstacle is within the obstacle transmission radius
-                int inside_range_enemy = row_distance * row_distance + column_distance * column_distance <=
-                    obstacles[i].transmission_radius * obstacles[i].transmission_radius;
+                int inside_range_obstacle = row_distance * row_distance + column_distance * column_distance <=
+                    radius * radius;
 
-                //if not (both distances = 0), then continue to next obstacle
-                if (row_distance == 0 && column_distance == 0) {
-                    continue;
-                }
+
 
                     //check if the obstacle is inside the range
-
+                    if (inside_range_obstacle) {
                         //check if the exposure_time is 0 = check if not infected.
                         if (obstacles[j].exposure_timestamp == 0) {
                             //set the timestamp to the "current time" (time from Computer start to now)
                             obstacles[j].exposure_timestamp = current_time;
 
                         }
-                // if the difference in ms is bigger or equal than the delay
+                        // if the difference in ms is bigger or equal than the delay
                         if (current_time - obstacles[j].exposure_timestamp >= time_delay) {
                             //change infection status, infection_timestamo, and infected_count
                             obstacles[j].infected = true;
                             obstacles[j].infection_timestamp = current_time;
                             INFECTED_COUNT++;
                         }
-
                     }
+                }
 
             }
         }

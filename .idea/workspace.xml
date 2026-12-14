@@ -34,59 +34,11 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="925d9d44-6701-4e6a-b342-9a25b849ba3f" name="Changes" comment="Test of entire game">
-      <change afterPath="$PROJECT_DIR$/untitled1/Game_board.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/untitled1/Obstacle.c" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/untitled1/Obstacle.h" afterDir="false" />
+    <list default="true" id="925d9d44-6701-4e6a-b342-9a25b849ba3f" name="Changes" comment="Final game">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/EndScreen.c" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/End_Screen.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/EndScreen.h" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/End_Screen.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/Player_creation.c" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/Player_creation.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/Player_movement.c" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/Player_movement.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/arena.c" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/Game_board.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/arena.h" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/cache-v2-0ba7d320fd86d9125df9.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/cmakeFiles-v1-4aeccad2960010b18ffe.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/codemodel-v2-a93aa8a5a54cf43b6e21.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/directory-.-Debug-b23a0b23c080df4d29ba.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/index-2026-12-10T09-20-50-0512.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/target-Endscreen-Debug-ebc6560bdf27c9f4ead4.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/target-Player_creation-Debug-800fd69b90d605339571.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/target-Player_movement-Debug-baa783c6c8d7b22fe574.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/target-arena-Debug-c879498d7c33083c01f4.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/target-enemies-Debug-7d147f9801eb4e9e451b.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/target-goal-Debug-1301ad16f8101987a657.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/target-main-Debug-379c4f24d6a618124fa3.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/.cmake/api/v1/reply/toolchains-v1-a7bf6586396b3dc56951.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeCache.txt" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeCache.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CMakeCCompiler.cmake" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CMakeCXXCompiler.cmake" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CMakeDetermineCompilerABI_C.bin" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CMakeDetermineCompilerABI_CXX.bin" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CMakeSystem.cmake" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CompilerIdC/CMakeCCompilerId.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CompilerIdC/a.out" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CompilerIdC/apple-sdk.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CompilerIdCXX/CMakeCXXCompilerId.cpp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CompilerIdCXX/a.out" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/4.4.2/CompilerIdCXX/apple-sdk.cpp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/CMakeConfigureLog.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/CMakeConfigureLog.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/InstallScripts.json" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/InstallScripts.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/TargetDirectories.txt" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/TargetDirectories.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/clion-Debug-log.txt" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/clion-Debug-log.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/clion-environment.txt" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/clion-environment.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/rules.ninja" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/CMakeFiles/rules.ninja" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/untitled1/End_Screen.c" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/End_Screen.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/untitled1/Obstacle.c" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/Obstacle.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/Testing/Temporary/LastTest.log" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/Testing/Temporary/LastTest.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/build.ninja" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/build.ninja" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/cmake_install.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/cmake_install.cmake" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/cmake-build-debug/compile_commands.json" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/cmake-build-debug/compile_commands.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/colors.h" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/Colors.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/enemies.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/enemies.h" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/goal.c" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/Goal.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/goal.h" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/Goal.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/untitled1/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/untitled1/main.c" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -325,6 +277,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="game instructions" />
     <MESSAGE value="Test of entire game" />
-    <option name="LAST_COMMIT_MESSAGE" value="Test of entire game" />
+    <MESSAGE value="Final game" />
+    <option name="LAST_COMMIT_MESSAGE" value="Final game" />
   </component>
 </project>

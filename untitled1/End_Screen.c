@@ -26,10 +26,11 @@ int EndScreen(int outcome) {
             "Chose to wash your hands: %c\n"
             "People infected: %d\n"
             "You infected too many people!\n",
-             "Have an end note like: Notice how washing your hands made the game easier, why do you think that is?\n",
+
             //"To restart press (R)\n"
             //"To quit press (Q)\n",
             WASHED_HANDS, INFECTED_COUNT);
+        printf("Have an end note like: Notice how washing your hands made the game easier, why do you think that is?\n");
     }
 
 
