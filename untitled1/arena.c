@@ -162,13 +162,26 @@ void print_arena(char arena[y_arena][x_arena], Player current_player, Enemy enem
                         infected = enemies[e].infected;
                         break; //stop searching when matched enemy is found.
                     }
-                }
-                if (infected) { //if infected is true, then print the enemy symbol in red, if not then green.
-                    printf(RED" %c" RESET, arena[i][j]); 
-                }
-                else{
-                    printf(GREEN" %c"RESET, arena[i][j]);
-                }
+                    // Recovered enemy = BLUE
+                        if (enemies[e].recovered) {
+
+                            printf(BLUE" %c"RESET,
+                                   arena[i][j]);
+                        }
+
+                        // Infected enemy = RED
+                        else if (enemies[e].infected) {
+
+                            printf(RED" %c"RESET,
+                                   arena[i][j]);
+                        }
+
+                        // Susceptible enemy = GREEN
+                        else {
+
+                            printf(GREEN" %c"RESET,
+                                   arena[i][j]);
+                        }
             } //if the element in position (i,j) is P; then print the red player symbol
             else if (arena[i][j] == 'P') {
                 printf(RED" %c"RESET, arena[i][j]);
