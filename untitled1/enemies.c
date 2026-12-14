@@ -116,6 +116,24 @@ void infection_status_enemy( Enemy enemies[]) {
         }
     }
 }
+// Update infection time and recover enemies
+void update_infection_time(Enemy enemies[]) {
+
+    for (int i = 0; i < number_of_enemies; i++) {
+
+        if (enemies[i].infected) {
+
+            enemies[i].infection_time++;
+
+            // Recover after 5 updates
+            if (enemies[i].infection_time >= 5) {
+
+                enemies[i].infected = false;
+                enemies[i].recovered = true;
+            }
+        }
+    }
+}
     //for (int i = 0; i < number_of_enemies; i++) {
         //d = sqrt(pow(current_player.column_x - enemies[i].column_x, 2) +
                  //pow(current_player.row_y - enemies[i].row_y, 2));
