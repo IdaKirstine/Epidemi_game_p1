@@ -65,6 +65,9 @@ int run_game(char arena[y_arena][x_arena], Player current_player, Enemy enemies[
             move_player(&current_player, getch()); // gets the exact key
         }
 
+         // Update infection time
+        update_infection_time(enemies);
+        
         //checks if the enemy is whithin trans_circle, and changes infection status (and counts them)
         infection_status(current_player, enemies);
         infection_status_enemy(enemies);
