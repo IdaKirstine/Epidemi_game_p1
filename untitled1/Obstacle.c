@@ -100,7 +100,7 @@ void infection_status(Player current_player, Obstacle obstacles[]) {
 
 //function for obstacles to infect obstacles
 void infection_status_obstacle( Obstacle obstacles[]) {
-
+    //get obstacle transmisison radius
     int radius = obstacles[1].transmission_radius;
 
     DWORD current_time = GetTickCount(); //get a new timestamp from the computer start til current time.
